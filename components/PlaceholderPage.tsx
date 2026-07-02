@@ -9,9 +9,9 @@ interface PlaceholderPageProps {
 
 const ROUTES = [
   { href: "/", label: "Home" },
-  { href: "/webvault/feedback", label: "Feedback & Support" },
-  { href: "/webvault/uninstall", label: "Uninstall Feedback" },
-  { href: "/webvault/privacy", label: "Privacy Policy" },
+  { href: "/feedback", label: "Feedback & Support" },
+  { href: "/uninstall", label: "Uninstall Feedback" },
+  { href: "/privacy", label: "Privacy Policy" },
 ] as const;
 
 /** Reusable coming-soon placeholder shell for initial route setup. */
