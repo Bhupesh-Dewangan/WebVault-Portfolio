@@ -6,13 +6,13 @@ export const metadata: Metadata = {
   description: "Share why you uninstalled WebVault so we can improve it.",
 };
 
-export default function WebVaultUninstallPage() {
+export default function UninstallPage() {
   return (
     <PlaceholderPage
       badge="Coming Soon"
       title="WebVault Uninstall Feedback"
       description="Thank you for trying WebVault. The uninstall feedback form is coming soon and will allow you to send feedback directly to the developer."
-      routePath="/webvault/uninstall"
+      routePath="/uninstall"
     />
   );
 }

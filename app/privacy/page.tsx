@@ -6,13 +6,13 @@ export const metadata: Metadata = {
   description: "Privacy policy for the WebVault browser extension.",
 };
 
-export default function WebVaultPrivacyPage() {
+export default function PrivacyPage() {
   return (
     <PlaceholderPage
       badge="Coming Soon"
       title="WebVault Privacy Policy"
       description="The full WebVault Privacy Policy is coming soon. WebVault stores extension settings and protection data locally in your browser."
-      routePath="/webvault/privacy"
+      routePath="/privacy"
     />
   );
 }

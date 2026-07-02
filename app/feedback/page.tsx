@@ -6,13 +6,13 @@ export const metadata: Metadata = {
   description: "Contact support, report a bug, or suggest a feature for WebVault.",
 };
 
-export default function WebVaultFeedbackPage() {
+export default function FeedbackPage() {
   return (
     <PlaceholderPage
       badge="Coming Soon"
       title="WebVault Feedback & Support"
       description="The direct feedback, bug report, and support request form for WebVault is coming soon."
-      routePath="/webvault/feedback"
+      routePath="/feedback"
     />
   );
 }
