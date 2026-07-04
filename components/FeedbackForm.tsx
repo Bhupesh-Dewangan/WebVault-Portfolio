@@ -39,19 +39,64 @@ export function FeedbackForm() {
   const [email, setEmail] = useState<string>("");
   const [subject, setSubject] = useState<string>("");
   const [message, setMessage] = useState<string>("");
+  const [website, setWebsite] = useState<string>("");
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState<boolean>(false);
 
   const activeTopic = TOPICS.find((t) => t.id === topic) ?? TOPICS[0];
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const mailtoFallbackHref = `mailto:bhupeshdewangan2004@gmail.com?subject=${encodeURIComponent(
+    `[WebVault ${activeTopic.label}] ${subject.trim() || browser}`
+  )}&body=${encodeURIComponent(
+    `${message.trim()}\n\nBrowser: ${browser}${
+      email.trim() ? `\nReply-to: ${email.trim()}` : ""
+    }`
+  )}`;
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (message.trim().length < 10) {
       setError("Please enter at least 10 characters describing your feedback.");
       return;
     }
+
     setError(null);
-    setSubmitted(true);
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          topic,
+          browser,
+          email: email.trim(),
+          subject: subject.trim(),
+          message: message.trim(),
+          website,
+        }),
+      });
+
+      if (!response.ok) {
+        const data = (await response.json().catch(() => null)) as {
+          error?: string;
+        } | null;
+        setError(
+          data?.error ||
+            "Could not send your message right now. Please try again or email directly."
+        );
+        return;
+      }
+
+      setSubmitted(true);
+    } catch {
+      setError(
+        "Network error while sending your feedback. Please try again or use the direct email link below."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   if (submitted) {
@@ -61,12 +106,13 @@ export function FeedbackForm() {
           <CheckIcon className="h-5 w-5" />
         </div>
         <h2 className="mt-4 text-lg font-semibold text-foreground">
-          Feedback recorded (UI preview)
+          Feedback sent
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted">
-          Direct email delivery from this form is currently being wired up. If
-          you need a reply right away, you can send your message directly via
-          email.
+          Your message has been delivered directly to the WebVault developer.
+          {email.trim()
+            ? " Replies will go to the email address you provided."
+            : ""}
         </p>
 
         <div className="mt-5 rounded-md border border-border bg-surface-muted p-4 text-xs text-muted">
@@ -82,19 +128,6 @@ export function FeedbackForm() {
         </div>
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
-          <a
-            href={`mailto:bhupeshdewangan2004@gmail.com?subject=${encodeURIComponent(
-              `[WebVault ${activeTopic.label}] ${subject.trim() || browser}`
-            )}&body=${encodeURIComponent(
-              `${message.trim()}\n\nBrowser: ${browser}${
-                email.trim() ? `\nReply-to: ${email.trim()}` : ""
-              }`
-            )}`}
-            className="inline-flex h-9 items-center gap-2 rounded-md bg-accent px-4 text-xs font-medium text-white transition-colors hover:bg-accent-hover"
-          >
-            <MailIcon className="h-3.5 w-3.5" />
-            <span>Send via Email App</span>
-          </a>
           <button
             type="button"
             onClick={() => {
@@ -117,6 +150,20 @@ export function FeedbackForm() {
       className="rounded-lg border border-border bg-surface p-6 sm:p-8"
       noValidate
     >
+      {/* Bot honeypot field */}
+      <div className="sr-only" aria-hidden="true">
+        <label htmlFor="feedback-website">Website</label>
+        <input
+          id="feedback-website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+        />
+      </div>
+
       <div className="space-y-6">
         {/* Topic Selector */}
         <div>
@@ -239,12 +286,19 @@ export function FeedbackForm() {
         </div>
 
         {error && (
-          <p
+          <div
             role="alert"
-            className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300"
+            className="flex flex-col gap-2 rounded-md border border-red-200 bg-red-50 px-3 py-2.5 text-xs text-red-700 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300 sm:flex-row sm:items-center sm:justify-between"
           >
-            {error}
-          </p>
+            <span>{error}</span>
+            <a
+              href={mailtoFallbackHref}
+              className="inline-flex shrink-0 items-center gap-1.5 font-medium underline hover:no-underline"
+            >
+              <MailIcon className="h-3.5 w-3.5" />
+              <span>Send via Email App</span>
+            </a>
+          </div>
         )}
 
         <div className="flex flex-col gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
@@ -253,9 +307,10 @@ export function FeedbackForm() {
           </p>
           <button
             type="submit"
-            className="inline-flex h-10 cursor-pointer items-center justify-center rounded-md bg-accent px-5 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
+            disabled={isSubmitting}
+            className="inline-flex h-10 cursor-pointer items-center justify-center rounded-md bg-accent px-5 text-sm font-medium text-white transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Submit Feedback
+            {isSubmitting ? "Sending..." : "Submit Feedback"}
           </button>
         </div>
       </div>
