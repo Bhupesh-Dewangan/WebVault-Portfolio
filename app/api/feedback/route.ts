@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import {
+  type EmailTone,
   normalizeBrowser,
   normalizeOptionalEmail,
   parseFormRequest,
@@ -20,8 +21,10 @@ export async function POST(request: Request) {
   }
 
   const { data } = parsed;
-  const topicId = typeof data.topic === "string" ? data.topic : "general";
-  const topicLabel = TOPIC_LABELS[topicId] ?? TOPIC_LABELS.general;
+  const rawTopic = typeof data.topic === "string" ? data.topic : "general";
+  const topicId: EmailTone =
+    rawTopic in TOPIC_LABELS ? (rawTopic as EmailTone) : "general";
+  const topicLabel = TOPIC_LABELS[topicId];
   const browser = normalizeBrowser(data.browser);
 
   const { email, valid } = normalizeOptionalEmail(data.email);
@@ -48,7 +51,10 @@ export async function POST(request: Request) {
 
   return sendSupportEmail({
     subject: emailSubject,
-    heading: `New ${topicLabel} from WebVault Portfolio`,
+    heading: subjectInput || `${topicLabel} from WebVault Portfolio`,
+    tone: topicId,
+    badgeLabel: topicLabel,
+    preheader: `${browser} · ${message.slice(0, 90)}`,
     replyTo: email,
     rows: [
       { label: "Topic", value: topicLabel },

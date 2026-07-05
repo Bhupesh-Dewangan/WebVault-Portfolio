@@ -45,15 +45,14 @@ export async function POST(request: Request) {
     subject: `[WebVault Uninstall] ${browser}${
       reasons.length > 0 ? ` — ${reasons[0]}` : ""
     }`,
-    heading: "WebVault Uninstall Survey Submission",
+    heading: "WebVault Uninstall Survey",
+    tone: "uninstall",
+    badgeLabel: "Uninstall Survey",
+    preheader: `${browser} · ${reasons[0] || details.slice(0, 90)}`,
     replyTo: email,
-    rows: [
-      { label: "Browser", value: browser },
-      {
-        label: "Reasons",
-        value: reasons.length > 0 ? reasons.join(", ") : "None selected",
-      },
-    ],
+    rows: [{ label: "Browser", value: browser }],
+    listSectionLabel: "Selected Reasons",
+    listItems: reasons.length > 0 ? reasons : ["No reason checked"],
     bodyLabel: "Additional Notes",
     body: details || "No extra notes provided.",
   });
