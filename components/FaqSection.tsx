@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronDownIcon } from "@/components/Icons";
+import { ArrowRightIcon, ChevronDownIcon } from "@/components/Icons";
 
 interface FaqItem {
   question: string;
@@ -11,29 +12,29 @@ interface FaqItem {
 
 const FAQS: readonly FaqItem[] = [
   {
-    question: "Is WebVault free to use without creating an account?",
+    question: "Is WebVault free without signing up for an account?",
     answer:
-      "Yes. WebVault works 100% locally in your browser without accounts, subscriptions, or remote sign-in. Set a Master PIN during first launch and start locking domains right away.",
+      "Yes. WebVault requires no account, email registration, or subscription. Every feature—including schedules, biometrics, duress PINs, and tab camouflage—runs locally in your browser.",
   },
   {
-    question: "Does WebVault work across all websites and Incognito windows?",
+    question: "What happens if someone opens an Incognito window?",
     answer:
-      "Yes. Blocking a domain (such as youtube.com) automatically covers its subdomains like m.youtube.com or music.youtube.com. You can also grant WebVault Incognito access from chrome://extensions so locks apply in private windows too.",
+      "By default Chrome disables extensions in Incognito until you grant permission. Open chrome://extensions, click Details on WebVault, and toggle 'Allow in Incognito'. WebVault's Anti-Removal tab also monitors and warns you if Incognito access is off.",
   },
   {
-    question: "Is my data and PIN safe? What if I forget my Master PIN?",
+    question: "How does PIN recovery work if there is no cloud account?",
     answer:
-      "All PINs and recovery keys are salted and hashed locally using SHA-256 via the Web Crypto API. During setup, WebVault generates an offline 16-character Recovery Key (WV-XXXX-XXXX-XXXX) so you can reset your Master PIN locally anytime.",
+      "During onboarding, WebVault generates a 16-character Recovery Key (WV-XXXX-XXXX-XXXX) and stores its salted SHA-256 hash locally. Click 'Forgot Master PIN?' on any lock screen or dashboard gate to reset your PIN offline using that key.",
   },
   {
-    question: "Why does WebVault avoid external site icon servers by default?",
+    question: "Why keep a separate Daily Website PIN and Master PIN?",
     answer:
-      "Querying third-party favicon APIs for unlisted sites can expose which domains you have locked. WebVault ships local SVG brand icons and letter monograms by default, keeping external icon fetching opt-in under Auto-Lock & Timing.",
+      "You may unlock locked sites often during the day. Keeping a separate Common Website PIN prevents someone nearby from seeing your Master PIN—and the daily PIN cannot unlock WebVault's settings dashboard or weaken rules.",
   },
   {
-    question: "What happens if someone tries to tamper with or disable WebVault?",
+    question: "Does blocking youtube.com also block subdomains?",
     answer:
-      "When Anti-Removal Shield is enabled, WebVault protects chrome://extensions behind your Master PIN and can optionally clear active cookies on locked domains or trigger an offboarding check if unauthorized tampering occurs.",
+      "Yes. Adding an apex domain like youtube.com automatically covers subdomains such as m.youtube.com and music.youtube.com.",
   },
 ];
 
@@ -43,41 +44,37 @@ export function FaqSection() {
   return (
     <section
       id="faqs"
-      className="scroll-mt-20 border-t border-border/80 bg-background py-16 sm:py-20"
+      className="scroll-mt-20 bg-surface py-16 sm:py-20"
     >
-      <div className="mx-auto max-w-3xl px-5 sm:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.4 }}
-          className="text-center"
-        >
-          <span className="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-semibold text-accent dark:border-blue-900/60 dark:bg-blue-950/40">
-            FAQs
-          </span>
-          <h2 className="mt-4 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-            Frequently Asked Questions
-          </h2>
-          <p className="mt-2.5 text-sm text-muted">
-            Everything you need to know about local PIN storage, browser
-            permissions, and recovery.
-          </p>
-        </motion.div>
+      <div className="mx-auto max-w-4xl px-5 sm:px-8">
+        <div className="flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-end">
+          <div>
+            <h2 className="text-2xl font-bold tracking-tight text-foreground">
+              Common questions
+            </h2>
+            <p className="mt-1.5 text-sm text-muted">
+              Answers about Incognito access, PIN recovery, and browser storage.
+            </p>
+          </div>
+          <Link
+            href="/feedback"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline"
+          >
+            <span>Ask the developer</span>
+            <ArrowRightIcon className="h-3.5 w-3.5" />
+          </Link>
+        </div>
 
-        <div className="mt-10 space-y-3">
+        <div className="divide-y divide-border border-b border-border">
           {FAQS.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
-              <div
-                key={item.question}
-                className="overflow-hidden rounded-xl border border-border bg-surface shadow-2xs transition-colors"
-              >
+              <div key={item.question}>
                 <button
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-foreground transition-colors hover:bg-surface-muted/50"
+                  className="flex w-full cursor-pointer items-center justify-between gap-4 py-4 text-left text-sm font-semibold text-foreground transition-colors hover:text-accent"
                 >
                   <span>{item.question}</span>
                   <ChevronDownIcon
@@ -94,12 +91,12 @@ export function FaqSection() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="border-t border-border/60 px-5 pb-4 pt-3 text-xs leading-relaxed text-muted sm:text-[13px]">
+                      <p className="pb-5 pr-8 text-xs leading-relaxed text-muted sm:text-[13px]">
                         {item.answer}
-                      </div>
+                      </p>
                     </motion.div>
                   )}
                 </AnimatePresence>

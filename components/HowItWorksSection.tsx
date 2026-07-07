@@ -1,104 +1,143 @@
 "use client";
 
-import type { ComponentType, SVGProps } from "react";
-import { motion } from "motion/react";
+import { useState } from "react";
+import Link from "next/link";
+import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowRightIcon,
-  PuzzleIcon,
-  ShieldCheckIcon,
-  SlidersIcon,
+  ChevronDownIcon,
+  ChromeIcon,
 } from "@/components/Icons";
 
-interface StepItem {
-  step: string;
-  title: string;
-  description: string;
-  Icon: ComponentType<SVGProps<SVGSVGElement>>;
-}
-
-const STEPS: readonly StepItem[] = [
+const STEPS = [
   {
-    step: "1",
-    title: "Install Extension",
-    description:
-      "Add WebVault to Chrome, Edge, Opera, or Firefox with zero sign-up required.",
-    Icon: PuzzleIcon,
+    step: "01",
+    title: "Add WebVault to your browser",
+    detail:
+      "Built for Chrome, Edge, Opera, and Firefox (Manifest V3) with zero external account setup.",
   },
   {
-    step: "2",
-    title: "Set Your Security",
-    description:
-      "Create your Master PIN, save your offline 16-char Recovery Key, and lock target domains.",
-    Icon: SlidersIcon,
+    step: "02",
+    title: "Create a PIN & save your Recovery Key",
+    detail:
+      "During onboarding, download or store your offline 16-character key (WV-XXXX-XXXX-XXXX) in case you ever forget your PIN.",
   },
   {
-    step: "3",
-    title: "Browse Privately",
-    description:
-      "Unlock temporarily when needed while WebVault guards idle tabs and schedules automatically.",
-    Icon: ShieldCheckIcon,
+    step: "03",
+    title: "Lock domains & set Incognito access",
+    detail:
+      "Pick sites from presets or right-click any page, then optionally allow Incognito mode so locks apply in private windows too.",
   },
-];
+] as const;
 
 export function HowItWorksSection() {
+  const [showManualSteps, setShowManualSteps] = useState(false);
+
   return (
     <section
-      id="how-it-works"
-      className="scroll-mt-20 border-t border-border/80 bg-background py-16 sm:py-20"
+      id="get-webvault"
+      className="scroll-mt-20 border-b border-border bg-surface py-16 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.4 }}
-          className="mx-auto max-w-xl text-center"
-        >
-          <span className="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-semibold text-accent dark:border-blue-900/60 dark:bg-blue-950/40">
-            How It Works
-          </span>
-          <h2 className="mt-4 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-            Simple &amp; Easy
-          </h2>
-          <p className="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
-            Get protected in under a minute with zero accounts or cloud setup.
-          </p>
-        </motion.div>
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-5">
+            <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+              Get started in three steps.
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted">
+              WebVault v1.0.1 builds dedicated Manifest V3 packages for Chrome,
+              Edge, Opera, and Firefox.
+            </p>
 
-        <div className="mt-12 grid items-stretch gap-6 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:gap-3">
-          {STEPS.map(({ step, title, description, Icon }, index) => (
-            <div key={step} className="contents">
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.35, delay: index * 0.08 }}
-                className="relative flex flex-col items-center rounded-2xl border border-border bg-surface p-6 text-center shadow-2xs"
-              >
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-accent font-mono text-xs font-bold text-white shadow-xs">
-                  {step}
+            {/* Honest Store Status & Actionable Next Step */}
+            <div className="mt-6 rounded-xl border border-border bg-background p-5">
+              <div className="flex items-center gap-2.5">
+                <ChromeIcon className="h-5 w-5 shrink-0" />
+                <span className="text-xs font-semibold text-foreground">
+                  Chrome Web Store Listing
                 </span>
-                <div className="mt-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-accent ring-1 ring-blue-100 dark:bg-blue-950/40 dark:ring-blue-900/50">
-                  <Icon className="h-7 w-7" />
-                </div>
-                <h3 className="mt-4 text-sm font-bold text-foreground">
-                  {title}
-                </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-muted sm:text-[13px]">
-                  {description}
-                </p>
-              </motion.div>
+                <span className="ml-auto rounded bg-surface-muted px-2 py-0.5 font-mono text-[10px] font-medium text-muted">
+                  v1.0.1 Release Prep
+                </span>
+              </div>
+              <p className="mt-2.5 text-xs leading-relaxed text-muted">
+                Store review is being prepared. You can test the interactive
+                demo above, request an early release ZIP via support, or load
+                the unpacked build locally.
+              </p>
 
-              {index < STEPS.length - 1 && (
-                <div
-                  aria-hidden="true"
-                  className="hidden items-center justify-center text-muted/60 md:flex"
+              <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                <Link
+                  href="/feedback"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-accent px-4 text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
                 >
-                  <ArrowRightIcon className="h-5 w-5" />
-                </div>
-              )}
+                  <span>Request Early Build</span>
+                  <ArrowRightIcon className="h-3.5 w-3.5" />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setShowManualSteps((prev) => !prev)}
+                  aria-expanded={showManualSteps}
+                  className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-surface px-3.5 text-xs font-medium text-foreground transition-colors hover:bg-surface-muted"
+                >
+                  <span>Developer Unpacked Guide</span>
+                  <ChevronDownIcon
+                    className={`h-3.5 w-3.5 transition-transform ${
+                      showManualSteps ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+              </div>
+
+              <AnimatePresence initial={false}>
+                {showManualSteps && (
+                  <motion.ol
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="mt-4 list-decimal space-y-1.5 overflow-hidden border-t border-border pt-3 pl-4 text-xs leading-relaxed text-muted"
+                  >
+                    <li>Extract the Chrome release `.zip` folder to disk.</li>
+                    <li>
+                      Open{" "}
+                      <code className="font-mono text-foreground">
+                        chrome://extensions
+                      </code>{" "}
+                      and enable <strong className="text-foreground">Developer mode</strong>.
+                    </li>
+                    <li>
+                      Click <strong className="text-foreground">Load unpacked</strong>{" "}
+                      and select the extracted folder.
+                    </li>
+                  </motion.ol>
+                )}
+              </AnimatePresence>
             </div>
-          ))}
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="divide-y divide-border rounded-xl border border-border bg-background/50">
+              {STEPS.map((item) => (
+                <div
+                  key={item.step}
+                  className="grid gap-2 p-6 sm:grid-cols-12 sm:items-baseline sm:gap-6"
+                >
+                  <span className="font-mono text-xs font-semibold text-accent sm:col-span-2">
+                    Step {item.step}
+                  </span>
+                  <div className="sm:col-span-10">
+                    <h3 className="text-sm font-semibold text-foreground">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-muted sm:text-[13px]">
+                      {item.detail}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
