@@ -1,7 +1,9 @@
+"use client";
+
+import { useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
-import { ChromeIcon } from "@/components/Icons";
+import { CloseIcon, MenuIcon } from "@/components/Icons";
 
 interface SiteShellProps {
   activePath: "/" | "/feedback" | "/uninstall" | "/privacy";
@@ -9,8 +11,9 @@ interface SiteShellProps {
 }
 
 const NAV_LINKS = [
-  { href: "/#features", label: "Features", match: null },
-  { href: "/#security", label: "Security", match: null },
+  { href: "/#demo", label: "Interactive Demo", match: null },
+  { href: "/#capabilities", label: "Capabilities", match: null },
+  { href: "/#security", label: "Architecture", match: null },
   { href: "/#faqs", label: "FAQs", match: null },
   { href: "/feedback", label: "Support", match: "/feedback" },
   { href: "/privacy", label: "Privacy", match: "/privacy" },
@@ -18,27 +21,29 @@ const NAV_LINKS = [
 
 /** Shared sticky navigation shell and footer across all WebVault pages. */
 export function SiteShell({ activePath, children }: SiteShellProps) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
-      <header className="sticky top-0 z-40 border-b border-border/80 bg-surface/85 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-border bg-surface/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
           <Link href="/" className="flex items-center gap-2.5">
             <Image
               src="/webvault-icon.png"
               alt="WebVault"
-              width={32}
-              height={32}
-              className="rounded-lg shadow-xs"
+              width={30}
+              height={30}
+              className="rounded-lg"
               priority
             />
-            <span className="text-base font-bold tracking-tight text-foreground">
+            <span className="text-[15px] font-bold tracking-tight text-foreground">
               WebVault
             </span>
           </Link>
 
           <nav
             aria-label="Primary"
-            className="hidden items-center gap-7 text-sm md:flex"
+            className="hidden items-center gap-6 text-[13px] md:flex"
           >
             {NAV_LINKS.map((item) => {
               const isActive = item.match === activePath;
@@ -48,7 +53,7 @@ export function SiteShell({ activePath, children }: SiteShellProps) {
                   href={item.href}
                   className={
                     isActive
-                      ? "font-semibold text-accent"
+                      ? "font-semibold text-foreground"
                       : "font-medium text-muted transition-colors hover:text-foreground"
                   }
                 >
@@ -58,22 +63,54 @@ export function SiteShell({ activePath, children }: SiteShellProps) {
             })}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             <Link
-              href="/feedback"
-              className="text-xs font-medium text-muted transition-colors hover:text-foreground md:hidden"
+              href="/#get-webvault"
+              className="inline-flex h-9 items-center rounded-lg bg-foreground px-4 text-xs font-semibold text-background transition-opacity hover:opacity-90"
             >
-              Support
+              Get Extension
             </Link>
-            <Link
-              href="/#how-it-works"
-              className="inline-flex h-9 items-center gap-2 rounded-full bg-accent px-4 text-xs font-semibold text-white shadow-sm transition-all hover:bg-accent-hover active:scale-[0.98]"
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-expanded={mobileMenuOpen}
+              aria-label="Toggle navigation menu"
+              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-foreground md:hidden"
             >
-              <ChromeIcon className="h-4 w-4 shrink-0" />
-              <span>Add to Chrome</span>
-            </Link>
+              {mobileMenuOpen ? (
+                <CloseIcon className="h-4 w-4" />
+              ) : (
+                <MenuIcon className="h-4 w-4" />
+              )}
+            </button>
           </div>
         </div>
+
+        {/* Clean Mobile Navigation Drawer */}
+        {mobileMenuOpen && (
+          <nav
+            aria-label="Mobile navigation"
+            className="border-t border-border bg-surface px-5 py-4 md:hidden"
+          >
+            <div className="flex flex-col gap-3 text-sm">
+              {NAV_LINKS.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={
+                    item.match === activePath
+                      ? "font-semibold text-foreground"
+                      : "text-muted transition-colors hover:text-foreground"
+                  }
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          </nav>
+        )}
       </header>
 
       <main className="flex-1">{children}</main>
@@ -81,31 +118,36 @@ export function SiteShell({ activePath, children }: SiteShellProps) {
       <footer className="border-t border-border bg-surface">
         <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-wrap items-center gap-3">
               <Link href="/" className="flex items-center gap-2">
                 <Image
                   src="/webvault-icon.png"
                   alt="WebVault"
-                  width={26}
-                  height={26}
+                  width={24}
+                  height={24}
                   className="rounded-md"
                 />
                 <span className="text-sm font-bold tracking-tight text-foreground">
                   WebVault
                 </span>
               </Link>
-              <span className="hidden h-4 w-px bg-border sm:inline-block" />
               <span className="text-xs text-muted">
-                Lock Smart. Browse Safe.
+                Local website locker for Chromium &amp; Firefox.
               </span>
             </div>
 
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-muted">
               <Link
-                href="/#features"
+                href="/#capabilities"
                 className="transition-colors hover:text-foreground"
               >
-                Features
+                Capabilities
+              </Link>
+              <Link
+                href="/#get-webvault"
+                className="transition-colors hover:text-foreground"
+              >
+                Install Guide
               </Link>
               <Link
                 href="/privacy"
@@ -125,18 +167,11 @@ export function SiteShell({ activePath, children }: SiteShellProps) {
               >
                 Support
               </Link>
-              <Link
-                href="/#how-it-works"
-                className="inline-flex h-8 items-center gap-1.5 rounded-full bg-accent px-3.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-accent-hover"
-              >
-                <ChromeIcon className="h-3.5 w-3.5 shrink-0" />
-                <span>Add to Chrome</span>
-              </Link>
             </div>
           </div>
 
           <div className="mt-8 flex flex-col gap-2 border-t border-border pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-            <span>© 2026 WebVault. Built by Bhupesh Dewangan.</span>
+            <span>© 2026 WebVault · Built by Bhupesh Dewangan</span>
             <a
               href="mailto:bhupeshdewangan2004@gmail.com"
               className="underline decoration-border underline-offset-4 transition-colors hover:text-foreground"
