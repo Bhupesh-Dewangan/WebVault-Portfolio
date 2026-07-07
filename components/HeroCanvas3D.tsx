@@ -3,12 +3,29 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
+export type DemoVaultStatus = "locked" | "unlocked" | "duress";
+
+interface HeroCanvas3DProps {
+  status: DemoVaultStatus;
+}
+
+const STATUS_COLORS: Record<DemoVaultStatus, number> = {
+  locked: 0x0f56f5,
+  unlocked: 0x059669,
+  duress: 0xd97706,
+};
+
 /**
- * Lightweight interactive Three.js security lattice backdrop rendered behind the hero demo.
- * Automatically disables animation loops when prefers-reduced-motion is enabled.
+ * State-reactive Three.js architectural depth field positioned behind the interactive browser demo.
+ * Responds subtly to lock/unlock/duress transitions without tearing down the WebGL context.
  */
-export function HeroCanvas3D() {
+export function HeroCanvas3D({ status }: HeroCanvas3DProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const statusRef = useRef<DemoVaultStatus>(status);
+
+  useEffect(() => {
+    statusRef.current = status;
+  }, [status]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -39,82 +56,70 @@ export function HeroCanvas3D() {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(
-      42,
+      38,
       Math.max(container.clientWidth, 1) / Math.max(container.clientHeight, 1),
       0.1,
       50
     );
-    camera.position.set(0, 0, 7.2);
+    camera.position.set(0, 0, 8);
 
     const group = new THREE.Group();
     scene.add(group);
 
-    // Core faceted icosahedron wireframe representing local vault isolation
-    const coreGeo = new THREE.IcosahedronGeometry(1.7, 1);
-    const wireGeo = new THREE.WireframeGeometry(coreGeo);
-    const wireMat = new THREE.LineBasicMaterial({
-      color: 0x2563eb,
-      transparent: true,
-      opacity: 0.16,
-    });
-    const lattice = new THREE.LineSegments(wireGeo, wireMat);
-    group.add(lattice);
+    // Subtle architectural lattice grid representing browser boundary filtering
+    const cols = 14;
+    const rows = 10;
+    const count = cols * rows;
+    const positions = new Float32Array(count * 3);
+    const baseZ = new Float32Array(count);
 
-    // Dual orbital rings
-    const ringGeoA = new THREE.TorusGeometry(2.35, 0.012, 16, 96);
-    const ringMatA = new THREE.MeshBasicMaterial({
-      color: 0x3b82f6,
-      transparent: true,
-      opacity: 0.22,
-    });
-    const ringA = new THREE.Mesh(ringGeoA, ringMatA);
-    ringA.rotation.x = Math.PI * 0.36;
-    ringA.rotation.y = Math.PI * 0.15;
-    group.add(ringA);
-
-    const ringGeoB = new THREE.TorusGeometry(2.8, 0.008, 12, 96);
-    const ringMatB = new THREE.MeshBasicMaterial({
-      color: 0x60a5fa,
-      transparent: true,
-      opacity: 0.16,
-    });
-    const ringB = new THREE.Mesh(ringGeoB, ringMatB);
-    ringB.rotation.x = -Math.PI * 0.28;
-    ringB.rotation.y = -Math.PI * 0.22;
-    group.add(ringB);
-
-    // Subtle vertex node particles
-    const nodePositions = new Float32Array(36 * 3);
-    for (let i = 0; i < 36; i++) {
-      const phi = Math.acos(1 - (2 * (i + 0.5)) / 36);
-      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
-      const radius = 2.15 + (i % 3) * 0.35;
-      nodePositions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
-      nodePositions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
-      nodePositions[i * 3 + 2] = radius * Math.cos(phi);
+    let ptr = 0;
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) {
+        const px = (x - (cols - 1) / 2) * 0.48;
+        const py = (y - (rows - 1) / 2) * 0.44;
+        const dist = Math.hypot(px, py);
+        const pz = -dist * 0.12;
+        positions[ptr * 3] = px;
+        positions[ptr * 3 + 1] = py;
+        positions[ptr * 3 + 2] = pz;
+        baseZ[ptr] = pz;
+        ptr++;
+      }
     }
-    const pointsGeo = new THREE.BufferGeometry();
-    pointsGeo.setAttribute(
-      "position",
-      new THREE.BufferAttribute(nodePositions, 3)
-    );
-    const pointsMat = new THREE.PointsMaterial({
-      color: 0x2563eb,
-      size: 0.055,
-      transparent: true,
-      opacity: 0.38,
-    });
-    const points = new THREE.Points(pointsGeo, pointsMat);
-    group.add(points);
 
+    const dotGeo = new THREE.BufferGeometry();
+    dotGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    const dotMat = new THREE.PointsMaterial({
+      color: STATUS_COLORS[statusRef.current],
+      size: 0.06,
+      transparent: true,
+      opacity: 0.36,
+    });
+    const gridDots = new THREE.Points(dotGeo, dotMat);
+    group.add(gridDots);
+
+    // Perimeter shield frame lines
+    const frameGeo = new THREE.PlaneGeometry(5.6, 3.8, 7, 5);
+    const frameWire = new THREE.WireframeGeometry(frameGeo);
+    const frameMat = new THREE.LineBasicMaterial({
+      color: STATUS_COLORS[statusRef.current],
+      transparent: true,
+      opacity: 0.08,
+    });
+    const barrierMesh = new THREE.LineSegments(frameWire, frameMat);
+    barrierMesh.position.z = -0.35;
+    group.add(barrierMesh);
+
+    const targetColor = new THREE.Color(STATUS_COLORS[statusRef.current]);
     let pointerX = 0;
     let pointerY = 0;
 
     const handlePointerMove = (e: PointerEvent) => {
       const rect = container.getBoundingClientRect();
       if (rect.width === 0 || rect.height === 0) return;
-      pointerX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.45;
-      pointerY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.35;
+      pointerX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.25;
+      pointerY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.18;
     };
 
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
@@ -130,18 +135,33 @@ export function HeroCanvas3D() {
     resizeObserver.observe(container);
 
     let frameId = 0;
-    let elapsed = 0;
+    let time = 0;
 
     const renderFrame = () => {
-      elapsed += 0.006;
-      lattice.rotation.y = elapsed * 0.45;
-      lattice.rotation.x = elapsed * 0.2;
-      ringA.rotation.z = elapsed * 0.3;
-      ringB.rotation.z = -elapsed * 0.22;
-      points.rotation.y = elapsed * 0.32;
+      time += 0.014;
+      const currentStatus = statusRef.current;
+      targetColor.setHex(STATUS_COLORS[currentStatus]);
 
-      group.rotation.y += (pointerX - group.rotation.y) * 0.04;
-      group.rotation.x += (pointerY - group.rotation.x) * 0.04;
+      dotMat.color.lerp(targetColor, 0.06);
+      frameMat.color.lerp(targetColor, 0.06);
+
+      const targetOpacity = currentStatus === "locked" ? 0.11 : 0.05;
+      frameMat.opacity += (targetOpacity - frameMat.opacity) * 0.06;
+
+      const posAttr = dotGeo.getAttribute("position") as THREE.BufferAttribute;
+      const waveAmp = currentStatus === "locked" ? 0.09 : 0.03;
+      for (let i = 0; i < count; i++) {
+        const px = posAttr.getX(i);
+        const py = posAttr.getY(i);
+        posAttr.setZ(
+          i,
+          baseZ[i] + Math.sin(time + px * 0.9 + py * 0.7) * waveAmp
+        );
+      }
+      posAttr.needsUpdate = true;
+
+      group.rotation.y += (pointerX - group.rotation.y) * 0.05;
+      group.rotation.x += (pointerY - group.rotation.x) * 0.05;
 
       activeRenderer.render(scene, camera);
 
@@ -156,15 +176,11 @@ export function HeroCanvas3D() {
       window.cancelAnimationFrame(frameId);
       window.removeEventListener("pointermove", handlePointerMove);
       resizeObserver.disconnect();
-      coreGeo.dispose();
-      wireGeo.dispose();
-      wireMat.dispose();
-      ringGeoA.dispose();
-      ringMatA.dispose();
-      ringGeoB.dispose();
-      ringMatB.dispose();
-      pointsGeo.dispose();
-      pointsMat.dispose();
+      dotGeo.dispose();
+      dotMat.dispose();
+      frameGeo.dispose();
+      frameWire.dispose();
+      frameMat.dispose();
       activeRenderer.dispose();
       if (activeRenderer.domElement.parentNode === container) {
         container.removeChild(activeRenderer.domElement);
@@ -176,7 +192,7 @@ export function HeroCanvas3D() {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="pointer-events-none absolute -inset-8 -z-10 opacity-90 dark:opacity-75"
+      className="pointer-events-none absolute -inset-6 -z-10"
     />
   );
 }
