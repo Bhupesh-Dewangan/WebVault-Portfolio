@@ -5,8 +5,6 @@ import { AnimatePresence, motion } from "motion/react";
 import type { DemoVaultStatus } from "@/components/HeroCanvas3D";
 import { CheckIcon, LockIcon, MaskIcon } from "@/components/Icons";
 
-type LockStyle = "blur" | "redirect";
-
 interface HeroBrowserDemoProps {
   status: DemoVaultStatus;
   onStatusChange: (next: DemoVaultStatus) => void;
@@ -34,7 +32,6 @@ export function HeroBrowserDemo({
   status,
   onStatusChange,
 }: HeroBrowserDemoProps) {
-  const [lockStyle, setLockStyle] = useState<LockStyle>("blur");
   const [camouflageOn, setCamouflageOn] = useState<boolean>(false);
   const [pin, setPin] = useState<string>("1234");
   const [error, setError] = useState<string | null>(null);
@@ -83,40 +80,11 @@ export function HeroBrowserDemo({
     <div id="demo" className="scroll-mt-24">
       {/* Interactive Feature Controls Bar */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div
-          role="group"
-          aria-label="Lock screen behavior"
-          className="inline-flex rounded-lg border border-border bg-surface p-0.5 text-[11px]"
-        >
-          <button
-            type="button"
-            onClick={() => {
-              setLockStyle("blur");
-              handleReset();
-            }}
-            className={`cursor-pointer rounded-md px-2.5 py-1 font-medium transition-colors ${
-              lockStyle === "blur"
-                ? "bg-foreground text-background"
-                : "text-muted hover:text-foreground"
-            }`}
-          >
-            Privacy Blur
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setLockStyle("redirect");
-              handleReset();
-            }}
-            className={`cursor-pointer rounded-md px-2.5 py-1 font-medium transition-colors ${
-              lockStyle === "redirect"
-                ? "bg-foreground text-background"
-                : "text-muted hover:text-foreground"
-            }`}
-          >
-            Hard Redirect
-          </button>
-        </div>
+        <span className="font-mono text-[11px] font-medium text-muted">
+          Interactive Privacy Blur · PIN{" "}
+          <code className="text-foreground">1234</code> / Duress{" "}
+          <code className="text-foreground">0000</code>
+        </span>
 
         <button
           type="button"
@@ -237,14 +205,12 @@ export function HeroBrowserDemo({
             </motion.div>
           ) : (
             <>
-              {/* Underlying Realistic Feed (blurred when locked in Blur mode) */}
+              {/* Underlying Realistic Feed (blurred when locked) */}
               <div
                 className={`space-y-3 transition-all duration-300 ${
-                  status === "locked" && lockStyle === "blur"
+                  status === "locked"
                     ? "pointer-events-none select-none blur-md"
-                    : status === "locked"
-                      ? "hidden"
-                      : ""
+                    : ""
                 }`}
               >
                 <div className="flex items-center justify-between border-b border-border pb-2.5">
@@ -289,28 +255,18 @@ export function HeroBrowserDemo({
                 </div>
               </div>
 
-              {/* Lock Overlay / Redirect Screen */}
+              {/* Frosted Privacy Blur Lock Overlay */}
               <AnimatePresence mode="wait">
                 {status === "locked" && (
                   <motion.div
-                    key={lockStyle}
+                    key="blur-lock"
                     initial={{ opacity: 0, scale: 0.98 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.98 }}
                     transition={{ duration: 0.18 }}
-                    className={
-                      lockStyle === "blur"
-                        ? "absolute inset-0 flex items-center justify-center bg-slate-900/20 p-4 backdrop-blur-xs dark:bg-slate-950/50"
-                        : "flex flex-col items-center justify-center py-2 text-center"
-                    }
+                    className="absolute inset-0 flex items-center justify-center bg-slate-900/20 p-4 backdrop-blur-xs dark:bg-slate-950/50"
                   >
-                    <div
-                      className={
-                        lockStyle === "blur"
-                          ? "w-full max-w-xs rounded-xl border border-border bg-surface/95 p-5 text-center shadow-xl backdrop-blur-md"
-                          : "w-full max-w-xs text-center"
-                      }
-                    >
+                    <div className="w-full max-w-xs rounded-xl border border-border bg-surface/95 p-5 text-center shadow-xl backdrop-blur-md">
                       <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-lg bg-accent text-white">
                         <LockIcon className="h-5 w-5" />
                       </div>
