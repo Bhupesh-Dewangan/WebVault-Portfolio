@@ -5,7 +5,7 @@ import { SiteShell } from "@/components/SiteShell";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Privacy policy for the WebVault browser extension and webvault-official.vercel.app.",
+    "Privacy policy for WebVault v1.0.1 browser extension and webvault-official.vercel.app.",
 };
 
 const PERMISSIONS = [
@@ -32,7 +32,7 @@ const PERMISSIONS = [
   {
     name: "contextMenus",
     purpose:
-      "Adds right-click shortcuts to lock the current site, relock an unlocked tab, or open WebVault settings.",
+      "Adds right-click shortcuts to lock the current site, relock an unlocked tab, or trigger Tab Camouflage and Panic Lock.",
   },
   {
     name: "<all_urls> (Host Permissions)",
@@ -47,7 +47,7 @@ export default function PrivacyPage() {
       <article className="mx-auto max-w-3xl px-5 py-12 sm:px-8 sm:py-16">
         <header className="border-b border-border pb-8">
           <p className="font-mono text-xs uppercase tracking-wider text-muted">
-            Privacy Policy · Last updated July 2026
+            Privacy Policy · Extension v1.0.1
           </p>
           <h1 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
             WebVault Privacy Policy
@@ -62,25 +62,50 @@ export default function PrivacyPage() {
         <div className="mt-8 space-y-10 text-sm leading-relaxed text-muted">
           <section className="space-y-3">
             <h2 className="text-base font-semibold text-foreground">
-              1. Data Stored by the Extension
+              1. Local Storage, Credentials &amp; Biometrics
             </h2>
             <p>
               All extension configuration—including the domains you lock, focus
-              schedules, daily usage counters, and activity logs—is stored
-              strictly on your device via the browser&apos;s local extension
-              storage API (<code className="font-mono text-xs text-foreground">chrome.storage</code>).
+              schedules, daily usage counters, and activity logs (automatically
+              pruned after 72 hours)—is stored strictly on your device via the
+              browser&apos;s local extension storage API (
+              <code className="font-mono text-xs text-foreground">
+                chrome.storage.local
+              </code>
+              ).
             </p>
             <p>
-              Master PINs, passwords, per-site custom PINs, duress PINs, and
-              recovery keys are hashed locally using the Web Crypto API (salted
-              SHA-256) and are never stored in plain text or transmitted over
-              the network.
+              Master PINs, Common Website PINs, per-site custom PINs, duress
+              PINs, and recovery keys are salted and hashed locally using the
+              Web Crypto API (SHA-256) and are never stored in plain text or
+              transmitted over the network.
+            </p>
+            <p>
+              If you enroll <strong className="text-foreground">Windows Hello</strong>{" "}
+              or <strong className="text-foreground">Touch ID</strong>, biometric
+              verification runs purely on-device through browser WebAuthn APIs;
+              no biometric template or device credential ever leaves your OS.
+            </p>
+          </section>
+
+          <section className="space-y-3">
+            <h2 className="text-base font-semibold text-foreground">
+              2. Offline-First Site Icons (No Favicon Leakage)
+            </h2>
+            <p>
+              To protect privacy, external favicon requests are{" "}
+              <strong className="text-foreground">disabled by default</strong>{" "}
+              (<code className="font-mono text-xs text-foreground">externalFaviconsEnabled: false</code>).
+              WebVault renders bundled local SVG brand marks and letter
+              monograms so unlisted domains from your lock list are never sent
+              to third-party icon servers unless you explicitly enable{" "}
+              <em>Fetch External Site Icons</em> under Auto-Lock &amp; Timing.
             </p>
           </section>
 
           <section className="space-y-4">
             <h2 className="text-base font-semibold text-foreground">
-              2. Browser Permissions &amp; Why They Are Needed
+              3. Browser Permissions &amp; Why They Are Needed
             </h2>
             <p>
               WebVault only uses its declared Manifest V3 permissions to perform
@@ -102,7 +127,7 @@ export default function PrivacyPage() {
 
           <section className="space-y-3">
             <h2 className="text-base font-semibold text-foreground">
-              3. Website &amp; Feedback Forms
+              4. Website &amp; Feedback Forms
             </h2>
             <p>
               When you choose to submit a bug report, support request, or
@@ -121,7 +146,7 @@ export default function PrivacyPage() {
 
           <section className="space-y-3">
             <h2 className="text-base font-semibold text-foreground">
-              4. Data Removal &amp; Control
+              5. Data Removal &amp; Control
             </h2>
             <p>
               You can export, reset, or clear all local WebVault data at any
@@ -133,7 +158,7 @@ export default function PrivacyPage() {
 
           <section className="space-y-3 border-t border-border pt-8">
             <h2 className="text-base font-semibold text-foreground">
-              5. Contact
+              6. Contact
             </h2>
             <p>
               Questions about this policy or WebVault&apos;s permissions can be
