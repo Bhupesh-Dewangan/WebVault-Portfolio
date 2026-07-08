@@ -25,27 +25,18 @@ export const metadata: Metadata = {
     apple: [{ url: "/webvault-icon.png", type: "image/png" }],
   },
   openGraph: {
-    title: "WebVault — Your Digital Privacy, Fully Protected",
+    title: "WebVault — Local Website Locker & Privacy Extension",
     description:
-      "Local-first Manifest V3 extension for locking websites behind PINs, biometrics, focus schedules, and tab camouflage.",
+      "Lock websites locally behind a PIN, Windows Hello biometrics, focus schedules, and tab camouflage.",
     url: "https://webvault-official.vercel.app",
     siteName: "WebVault",
     type: "website",
-    images: [
-      {
-        url: "/webvault-icon.png",
-        width: 512,
-        height: 512,
-        alt: "WebVault Extension Icon",
-      },
-    ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "WebVault — Local Website Locker & Privacy Extension",
     description:
       "Lock websites locally with 3-tier PINs, hardware biometrics, and automated focus schedules.",
-    images: ["/webvault-icon.png"],
   },
 };
 
