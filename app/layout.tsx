@@ -20,6 +20,10 @@ export const metadata: Metadata = {
   },
   description:
     "Protect websites locally with 3-tier PIN security, Windows Hello / Touch ID biometrics, timed access passes, and automated focus schedules—with zero tracking.",
+  icons: {
+    icon: [{ url: "/webvault-icon.png", type: "image/png" }],
+    apple: [{ url: "/webvault-icon.png", type: "image/png" }],
+  },
   openGraph: {
     title: "WebVault — Your Digital Privacy, Fully Protected",
     description:
