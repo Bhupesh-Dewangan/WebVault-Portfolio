@@ -3,11 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import {
-  ArrowRightIcon,
-  ChevronDownIcon,
-  ChromeIcon,
-} from "@/components/Icons";
+import { ArrowRightIcon, ChevronDownIcon } from "@/components/Icons";
+import { BrowserBrandIcon, InstallCtaButton } from "@/components/InstallCtaButton";
+import { BROWSER_STORE_LIST, resolveInstallTarget } from "@/lib/browserStore";
 
 const STEPS = [
   {
@@ -49,38 +47,73 @@ export function HowItWorksSection() {
               Edge, Opera, and Firefox.
             </p>
 
-            {/* Honest Store Status & Actionable Next Step */}
+            {/* Browser Store Availability List Driven by .env */}
             <div className="mt-6 rounded-xl border border-border bg-background p-5">
-              <div className="flex items-center gap-2.5">
-                <ChromeIcon className="h-5 w-5 shrink-0" />
+              <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold text-foreground">
-                  Chrome Web Store Listing
+                  Available Browser Builds
                 </span>
-                <span className="ml-auto rounded bg-surface-muted px-2 py-0.5 font-mono text-[10px] font-medium text-muted">
-                  v1.0.1 Release Prep
+                <span className="rounded bg-surface-muted px-2 py-0.5 font-mono text-[10px] font-medium text-muted">
+                  v1.0.1
                 </span>
               </div>
-              <p className="mt-2.5 text-xs leading-relaxed text-muted">
-                Store review is being prepared. You can test the interactive
-                demo above, request an early release ZIP via support, or load
-                the unpacked build locally.
-              </p>
+
+              <div className="mt-3 divide-y divide-border rounded-lg border border-border bg-surface">
+                {BROWSER_STORE_LIST.map((store) => {
+                  const resolved = resolveInstallTarget(store.id);
+                  const hasDirectStoreUrl = Boolean(store.url);
+                  const isInstallable = resolved.isExternal;
+                  return (
+                    <div
+                      key={store.id}
+                      className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-xs"
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <BrowserBrandIcon browser={store.id} />
+                        <span className="font-medium text-foreground">
+                          {store.name}
+                        </span>
+                      </div>
+                      {isInstallable ? (
+                        <a
+                          href={resolved.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 font-semibold text-accent hover:underline"
+                        >
+                          <span>
+                            {hasDirectStoreUrl ? "Open Store" : "Install via CWS"}
+                          </span>
+                          <ArrowRightIcon className="h-3 w-3" />
+                        </a>
+                      ) : (
+                        <span className="font-mono text-[11px] text-muted">
+                          Pending review
+                        </span>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
 
               <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                <InstallCtaButton
+                  showArrow
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-accent px-4 text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
+                />
                 <Link
                   href="/feedback"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-accent px-4 text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
+                  className="inline-flex h-9 items-center rounded-lg border border-border bg-surface px-3.5 text-xs font-medium text-foreground transition-colors hover:bg-surface-muted"
                 >
-                  <span>Request Early Build</span>
-                  <ArrowRightIcon className="h-3.5 w-3.5" />
+                  Request ZIP
                 </Link>
                 <button
                   type="button"
                   onClick={() => setShowManualSteps((prev) => !prev)}
                   aria-expanded={showManualSteps}
-                  className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-surface px-3.5 text-xs font-medium text-foreground transition-colors hover:bg-surface-muted"
+                  className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-surface px-3 text-xs font-medium text-muted transition-colors hover:bg-surface-muted hover:text-foreground"
                 >
-                  <span>Developer Unpacked Guide</span>
+                  <span>Unpacked Guide</span>
                   <ChevronDownIcon
                     className={`h-3.5 w-3.5 transition-transform ${
                       showManualSteps ? "rotate-180" : ""
@@ -104,10 +137,12 @@ export function HowItWorksSection() {
                       <code className="font-mono text-foreground">
                         chrome://extensions
                       </code>{" "}
-                      and enable <strong className="text-foreground">Developer mode</strong>.
+                      and enable{" "}
+                      <strong className="text-foreground">Developer mode</strong>.
                     </li>
                     <li>
-                      Click <strong className="text-foreground">Load unpacked</strong>{" "}
+                      Click{" "}
+                      <strong className="text-foreground">Load unpacked</strong>{" "}
                       and select the extracted folder.
                     </li>
                   </motion.ol>

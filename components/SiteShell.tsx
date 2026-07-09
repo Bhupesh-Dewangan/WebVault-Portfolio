@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { CloseIcon, MenuIcon } from "@/components/Icons";
+import { InstallCtaButton } from "@/components/InstallCtaButton";
 
 interface SiteShellProps {
   activePath: "/" | "/feedback" | "/uninstall" | "/privacy";
@@ -64,12 +65,10 @@ export function SiteShell({ activePath, children }: SiteShellProps) {
           </nav>
 
           <div className="flex items-center gap-2.5">
-            <Link
-              href="/#get-webvault"
-              className="inline-flex h-9 items-center rounded-lg bg-foreground px-4 text-xs font-semibold text-background transition-opacity hover:opacity-90"
-            >
-              Get Extension
-            </Link>
+            <InstallCtaButton
+              className="inline-flex h-9 items-center gap-2 rounded-lg bg-foreground px-3.5 text-xs font-semibold text-background transition-opacity hover:opacity-90"
+              iconClassName="h-3.5 w-3.5 shrink-0"
+            />
 
             <button
               type="button"

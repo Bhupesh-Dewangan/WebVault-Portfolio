@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { HeroBrowserDemo } from "@/components/HeroBrowserDemo";
 import { HeroCanvas3D, type DemoVaultStatus } from "@/components/HeroCanvas3D";
-import { ArrowRightIcon, ChromeIcon } from "@/components/Icons";
+import { InstallCtaButton } from "@/components/InstallCtaButton";
 
 export function HeroSection() {
   const [demoStatus, setDemoStatus] = useState<DemoVaultStatus>("locked");
@@ -35,14 +35,10 @@ export function HeroSection() {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link
-              href="/#get-webvault"
+            <InstallCtaButton
+              showArrow
               className="inline-flex h-11 items-center gap-2 rounded-lg bg-accent px-5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
-            >
-              <ChromeIcon className="h-4 w-4 shrink-0" />
-              <span>Get WebVault</span>
-              <ArrowRightIcon className="h-4 w-4" />
-            </Link>
+            />
 
             <Link
               href="/feedback"
