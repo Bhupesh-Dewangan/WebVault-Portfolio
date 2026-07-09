@@ -311,3 +311,41 @@ export function CloseIcon(props: IconProps) {
     </svg>
   );
 }
+
+export function EdgeIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>
+      <path
+        fill="#0078D4"
+        d="M21.2 13.7c0-4.9-3.9-9.1-9-9.5-5.6-.4-10.3 4.1-10.2 9.7.1 5 4.2 9.1 9.2 9.1 2.2 0 4.3-.7 5.9-2.1-.6.2-1.3.3-2 .3-3.1 0-5.6-2.3-5.9-5.3.9.4 1.9.7 3 .7 2.8 0 5.3-.5 7.4-1.5 1-.4 1.6-.9 1.6-1.4Z"
+      />
+      <path
+        fill="#36C5F0"
+        d="M12.2 4.2c3.5.3 6.3 2.5 7.7 5.4-1.8 1.5-4.7 2.4-7.9 2.4-1.5 0-2.9-.3-4.1-.8.7-3.9 2.4-6.3 4.3-7Z"
+      />
+    </svg>
+  );
+}
+
+export function OperaIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>
+      <path
+        fill="#FF1B2D"
+        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2Zm0 16.5c-2.38 0-4.3-2.91-4.3-6.5S9.62 5.5 12 5.5s4.3 2.91 4.3 6.5-1.92 6.5-4.3 6.5Z"
+      />
+    </svg>
+  );
+}
+
+export function FirefoxIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>
+      <circle cx="12" cy="12" r="9.5" fill="#FF7139" />
+      <path
+        fill="#FFCC00"
+        d="M12 4.5c2.9 0 5.4 1.7 6.6 4.2-.9-.9-2.2-1.4-3.7-1.2-2.7.3-4.8 2.6-4.7 5.3.1 2.7 2.4 4.8 5.1 4.8.8 0 1.6-.2 2.3-.5-1.4 1.6-3.4 2.5-5.6 2.5-4.1 0-7.5-3.4-7.5-7.6 0-4.1 3.4-7.5 7.5-7.5Z"
+      />
+    </svg>
+  );
+}
