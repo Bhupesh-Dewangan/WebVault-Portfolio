@@ -12,12 +12,10 @@ interface SiteShellProps {
 }
 
 const NAV_LINKS = [
-  { href: "/#demo", label: "Interactive Demo", match: null },
+  { href: "/", label: "Overview", match: "/" },
   { href: "/features", label: "Features", match: "/features" },
-  { href: "/#security", label: "Architecture", match: null },
-  { href: "/#faqs", label: "FAQs", match: null },
-  { href: "/feedback", label: "Support", match: "/feedback" },
   { href: "/privacy", label: "Privacy", match: "/privacy" },
+  { href: "/feedback", label: "Support", match: "/feedback" },
 ] as const;
 
 /** Shared sticky navigation shell and footer across all WebVault pages. */

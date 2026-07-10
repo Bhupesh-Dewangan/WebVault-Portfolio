@@ -6,27 +6,55 @@ import { SiteShell } from "@/components/SiteShell";
 export const metadata: Metadata = {
   title: "Feedback & Support",
   description:
-    "Contact WebVault support, report a bug, or suggest a new feature.",
+    "Contact WebVault support, report a bug, suggest a new feature, or review quick troubleshooting fixes.",
 };
+
+const QUICK_FIXES = [
+  {
+    q: "Site isn't locking in Incognito windows?",
+    a: "Open chrome://extensions, click Details on WebVault, and turn on 'Allow in Incognito'.",
+  },
+  {
+    q: "Forgot your Master PIN?",
+    a: "Click 'Forgot Master PIN?' on any lock screen or settings gate and enter your 16-character offline Recovery Key (WV-XXXX-XXXX-XXXX).",
+  },
+  {
+    q: "Why don't chrome:// pages blur like websites?",
+    a: "Browsers restrict content overlays on internal system pages—WebVault locks chrome://extensions by redirecting to its standalone lock screen when Tamper Shield is active.",
+  },
+] as const;
 
 export default function FeedbackPage() {
   return (
     <SiteShell activePath="/feedback">
-      <div className="mx-auto max-w-5xl px-5 py-12 sm:px-8 sm:py-16">
+      <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-4">
-            <p className="font-mono text-xs uppercase tracking-wider text-muted">
-              Support
-            </p>
-            <h1 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-              Feedback & Support
-            </h1>
-            <p className="mt-3 text-sm leading-relaxed text-muted">
-              Report an issue with a blocked site, suggest an improvement, or
-              ask a question about how WebVault works.
-            </p>
+          <div className="space-y-8 lg:col-span-4">
+            <div>
+              <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                Feedback &amp; Support
+              </h1>
+              <p className="mt-3 text-sm leading-relaxed text-muted">
+                Report an issue with a blocked site, suggest an improvement, or
+                ask a question about how WebVault works.
+              </p>
+            </div>
 
-            <div className="mt-8 space-y-4 border-t border-border pt-6 text-xs">
+            <div className="rounded-xl border border-border bg-surface p-5">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-muted">
+                Quick Fixes
+              </h2>
+              <dl className="mt-3 divide-y divide-border text-xs">
+                {QUICK_FIXES.map((item) => (
+                  <div key={item.q} className="py-3 first:pt-0 last:pb-0">
+                    <dt className="font-semibold text-foreground">{item.q}</dt>
+                    <dd className="mt-1 leading-relaxed text-muted">{item.a}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <div className="space-y-4 border-t border-border pt-6 text-xs">
               <div>
                 <p className="font-medium text-foreground">Direct Email</p>
                 <a

@@ -11,20 +11,20 @@ import {
 
 const STEPS = [
   {
-    step: "01",
+    step: "1",
     title: "Add WebVault to your browser",
     detail:
       "Install from your browser's official extension store with zero account creation.",
   },
   {
-    step: "02",
+    step: "2",
     title: "Create a PIN & save your Recovery Key",
     detail:
-      "During onboarding, store your offline 16-character key (WV-XXXX-XXXX-XXXX) in case you ever forget your PIN.",
+      "During onboarding, save your offline 16-character recovery key (WV-XXXX-XXXX-XXXX) in case you ever forget your PIN.",
   },
   {
-    step: "03",
-    title: "Lock domains & set Incognito access",
+    step: "3",
+    title: "Lock domains & enable Incognito access",
     detail:
       "Pick sites from presets or right-click any page, then optionally allow Incognito mode so locks apply in private windows too.",
   },
@@ -49,8 +49,8 @@ export function HowItWorksSection() {
               Get started in three steps.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-muted">
-              WebVault v1.0.1 is built natively for Chromium and Firefox
-              Manifest V3 extension stores.
+              Built natively for Chrome, Microsoft Edge, Opera, and Firefox
+              extension stores.
             </p>
 
             {/* Show store links when .env provides URLs; show pending notice ONLY when missing */}
@@ -85,7 +85,7 @@ export function HowItWorksSection() {
                         </div>
                         <span className="inline-flex items-center gap-1 font-semibold text-accent">
                           <span>
-                            {hasDirectUrl ? store.ctaLabel : "Via Chrome Store"}
+                            {hasDirectUrl ? store.ctaLabel : "Chrome Web Store"}
                           </span>
                           <ArrowRightIcon className="h-3 w-3" />
                         </span>
@@ -146,10 +146,10 @@ export function HowItWorksSection() {
                   key={item.step}
                   className="grid gap-2 p-6 sm:grid-cols-12 sm:items-baseline sm:gap-6"
                 >
-                  <span className="font-mono text-xs font-semibold text-accent sm:col-span-2">
-                    Step {item.step}
+                  <span className="font-mono text-xs font-semibold text-accent sm:col-span-1">
+                    {item.step}.
                   </span>
-                  <div className="sm:col-span-10">
+                  <div className="sm:col-span-11">
                     <h3 className="text-sm font-semibold text-foreground">
                       {item.title}
                     </h3>

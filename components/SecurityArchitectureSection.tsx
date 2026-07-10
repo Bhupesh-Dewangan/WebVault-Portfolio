@@ -2,12 +2,12 @@ import Link from "next/link";
 import { ArrowRightIcon } from "@/components/Icons";
 
 const TECHNICAL_SPECS = [
-  { label: "Extension Runtime", value: "Manifest V3 (Zero remote code)" },
-  { label: "PIN & Key Hashing", value: "Salted SHA-256 (Web Crypto API)" },
-  { label: "Icon Privacy", value: "Local SVG & monograms by default" },
-  { label: "Brute-Force Defense", value: "Exponential cooldown (15s–300s)" },
-  { label: "Recovery Mechanism", value: "Offline 16-char Crockford key" },
-  { label: "Portability", value: "Local JSON export & restore" },
+  { label: "Data Storage", value: "Local browser profile only" },
+  { label: "Credential Protection", value: "Salted local hashing (no plaintext)" },
+  { label: "Icon Privacy", value: "Bundled SVG & letter marks by default" },
+  { label: "Brute-Force Defense", value: "Escalating cooldown (15s–5m)" },
+  { label: "PIN Recovery", value: "Offline 16-character backup key" },
+  { label: "Backups", value: "Local JSON export & restore" },
 ] as const;
 
 export function SecurityArchitectureSection() {
@@ -24,16 +24,12 @@ export function SecurityArchitectureSection() {
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-muted">
               Privacy tools should never become a tracking vector themselves.
-              WebVault stores your blocklist, schedules, and salted credential
-              hashes strictly inside{" "}
-              <code className="font-mono text-xs text-foreground">
-                chrome.storage.local
-              </code>
-              .
+              WebVault stores your blocklist, schedules, and hashed PINs
+              strictly inside your browser on your own device.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-muted">
               Even unlisted website icons are rendered locally using built-in
-              SVG marks and letter monograms—so external icon servers never
+              brand marks and letter monograms—so external icon servers never
               receive the list of domains you lock unless you opt in.
             </p>
 
@@ -58,7 +54,7 @@ export function SecurityArchitectureSection() {
             <div className="rounded-xl border border-border bg-surface">
               <div className="border-b border-border px-5 py-3.5">
                 <span className="font-mono text-xs font-medium text-muted">
-                  Under the hood · Architecture summary
+                  Privacy &amp; Security Guarantees
                 </span>
               </div>
               <dl className="divide-y divide-border">
@@ -68,7 +64,7 @@ export function SecurityArchitectureSection() {
                     className="flex flex-wrap items-baseline justify-between gap-2 px-5 py-3.5 text-xs"
                   >
                     <dt className="text-muted">{spec.label}</dt>
-                    <dd className="font-mono font-medium text-foreground">
+                    <dd className="font-medium text-foreground">
                       {spec.value}
                     </dd>
                   </div>
