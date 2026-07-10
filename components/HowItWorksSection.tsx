@@ -61,7 +61,7 @@ export function HowItWorksSection() {
                     Official Store Listings
                   </span>
                   <span className="rounded bg-surface-muted px-2 py-0.5 font-mono text-[10px] font-medium text-muted">
-                    v1.0.3
+                    v1.0.4
                   </span>
                 </div>
 
@@ -117,7 +117,7 @@ export function HowItWorksSection() {
                     Store Listing Pending
                   </span>
                   <span className="ml-auto rounded bg-surface-muted px-2 py-0.5 font-mono text-[10px] font-medium text-muted">
-                    v1.0.3
+                    v1.0.4
                   </span>
                 </div>
                 <p className="mt-2.5 text-xs leading-relaxed text-muted">
