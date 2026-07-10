@@ -91,16 +91,16 @@ export default function PrivacyPage() {
 
           <section className="space-y-3">
             <h2 className="text-base font-semibold text-foreground">
-              2. Offline-First Site Icons (No Favicon Leakage)
+              2. Site Icons &amp; Privacy Controls
             </h2>
             <p>
-              To protect privacy, external favicon requests are{" "}
-              <strong className="text-foreground">disabled by default</strong>{" "}
-              (<code className="font-mono text-xs text-foreground">externalFaviconsEnabled: false</code>).
-              WebVault renders bundled local SVG brand marks and letter
-              monograms so unlisted domains from your lock list are never sent
-              to third-party icon servers unless you explicitly enable{" "}
-              <em>Fetch External Site Icons</em> under Auto-Lock &amp; Timing.
+              By default, WebVault uses bundled local SVG brand marks for major
+              services and extracts site favicons for unlisted domains (with custom
+              local icon uploads supported if a site has no icon). You can turn
+              off external icon lookups anytime by disabling{" "}
+              <em>Extract Site Icons Automatically</em> under Auto-Lock &amp; Timing
+              to use local-only brand marks and letter monograms, or enable{" "}
+              <em>Hide Site Icons on Lock Screen</em> globally or per site.
             </p>
           </section>
 
