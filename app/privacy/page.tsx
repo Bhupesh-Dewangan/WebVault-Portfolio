@@ -6,7 +6,7 @@ import { MAINTAINER } from "@/lib/maintainer";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Privacy policy for WebVault v1.0.1 browser extension and webvault-official.vercel.app.",
+    "Privacy policy for WebVault v1.0.3 browser extension and webvault-official.vercel.app.",
 };
 
 const PERMISSIONS = [
@@ -48,7 +48,7 @@ export default function PrivacyPage() {
       <article className="mx-auto max-w-3xl px-5 py-12 sm:px-8 sm:py-16">
         <header className="border-b border-border pb-8">
           <p className="font-mono text-xs uppercase tracking-wider text-muted">
-            Privacy Policy · Extension v1.0.1
+            Privacy Policy · Extension v1.0.3
           </p>
           <h1 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
             WebVault Privacy Policy

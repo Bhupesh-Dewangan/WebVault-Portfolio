@@ -59,7 +59,7 @@ export default function OpenGraphImage() {
                 WebVault
               </span>
               <span style={{ fontSize: "16px", color: "#94a3b8" }}>
-                Browser Extension · v1.0.1
+                Browser Extension · v1.0.3
               </span>
             </div>
           </div>

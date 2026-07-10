@@ -21,7 +21,7 @@ export function HeroSection() {
           className="lg:col-span-6"
         >
           <p className="font-mono text-xs uppercase tracking-wider text-muted">
-            WebVault · v1.0.1 · Local Browser Extension
+            WebVault · v1.0.3 · Local Browser Extension
           </p>
 
           <h1 className="mt-3.5 text-3xl font-bold tracking-tight text-foreground sm:text-5xl sm:leading-[1.08]">
