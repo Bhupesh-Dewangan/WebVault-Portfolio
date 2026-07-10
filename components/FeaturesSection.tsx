@@ -8,10 +8,15 @@ import {
   CalendarIcon,
   ClockIcon,
   FingerprintIcon,
+  LayersIcon,
   LockIcon,
   MaskIcon,
   ShieldCheckIcon,
 } from "@/components/Icons";
+import {
+  CORE_CAPABILITIES,
+  type CapabilityIconId,
+} from "@/lib/featuresCatalog";
 
 interface ScenarioItem {
   id: string;
@@ -27,7 +32,7 @@ const SCENARIOS: readonly ScenarioItem[] = [
     label: "Shared Laptop",
     headline: "Hand over your laptop without signing out of private tabs.",
     summary:
-      "Lock WhatsApp Web, email, or financial dashboards separately from your system PIN. Even if someone knows your Windows PIN, your Common Website PIN keeps personal tabs locked—while your Master PIN stays reserved for security rules.",
+      "Lock WhatsApp Web, email, or financial dashboards separately from your system PIN. Your daily browsing PIN unlocks allowed sites cleanly while your Master PIN keeps security rules protected.",
     controls: [
       "Separate daily Website PIN vs admin Master PIN",
       "Auto-lock on tab close or 5–30 min inactivity",
@@ -39,7 +44,7 @@ const SCENARIOS: readonly ScenarioItem[] = [
     label: "Deep Work & Study",
     headline: "Cap distracting sites without deleting your accounts.",
     summary:
-      "Set weekday or overnight focus schedules and allocate strict daily browsing budgets (for example, 15 minutes of YouTube per day). When time expires, WebVault gives an optional 2-minute warning before locking automatically.",
+      "Set weekday or overnight focus schedules and allocate strict daily browsing budgets (for example, 15 minutes of YouTube per day). When time expires, WebVault warns before locking automatically.",
     controls: [
       "Day-of-week & overnight schedules (22:00–06:00)",
       "Per-domain daily minute quotas + 1-time grace pass",
@@ -60,57 +65,15 @@ const SCENARIOS: readonly ScenarioItem[] = [
   },
 ];
 
-interface CapabilityItem {
-  index: string;
-  title: string;
-  description: string;
-  Icon: ComponentType<SVGProps<SVGSVGElement>>;
-}
-
-const CAPABILITIES: readonly CapabilityItem[] = [
-  {
-    index: "01",
-    title: "Daily PIN vs Master PIN Isolation",
-    description:
-      "Use a quick daily PIN for unlocking tabs in public while keeping your Master PIN exclusively for dashboard rules and security changes.",
-    Icon: LockIcon,
-  },
-  {
-    index: "02",
-    title: "In-Page Blur or Full Redirection",
-    description:
-      "Freeze protected tabs under a frosted glass overlay preserving scroll position, or block pages before they render.",
-    Icon: ShieldCheckIcon,
-  },
-  {
-    index: "03",
-    title: "Timed Access Passes",
-    description:
-      "Unlock a domain for 15 minutes, 30 minutes, 1 hour, or the active session—then relock automatically on tab close or idle.",
-    Icon: ClockIcon,
-  },
-  {
-    index: "04",
-    title: "Hardware Biometrics",
-    description:
-      "Pair Windows Hello or Apple Touch ID locally via WebAuthn to unlock protected tabs and settings without typing.",
-    Icon: FingerprintIcon,
-  },
-  {
-    index: "05",
-    title: "Schedules & Screen-Time Caps",
-    description:
-      "Lock selected categories automatically during work hours or enforce per-site daily minute allowances.",
-    Icon: CalendarIcon,
-  },
-  {
-    index: "06",
-    title: "Tab Camouflage & Tamper Shield",
-    description:
-      "Mask open locked tabs with realistic document titles and require your Master PIN before opening extension removal settings.",
-    Icon: MaskIcon,
-  },
-];
+const ICON_MAP: Record<CapabilityIconId, ComponentType<SVGProps<SVGSVGElement>>> = {
+  lock: LockIcon,
+  shield: ShieldCheckIcon,
+  clock: ClockIcon,
+  fingerprint: FingerprintIcon,
+  calendar: CalendarIcon,
+  mask: MaskIcon,
+  layers: LayersIcon,
+};
 
 export function FeaturesSection() {
   const [activeScenarioId, setActiveScenarioId] = useState<string>("shared");
@@ -123,15 +86,14 @@ export function FeaturesSection() {
       className="scroll-mt-20 border-b border-border bg-background py-16 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        {/* Interactive Scenario Switcher (Abstracting Features into Real Human Situations) */}
+        {/* Interactive Scenario Switcher */}
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
           <div className="lg:col-span-5">
             <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
               Designed for everyday privacy situations.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-muted">
-              Pick a common situation to see which controls work together under
-              the hood.
+              Pick a common situation to see which controls work together.
             </p>
 
             <div
@@ -197,7 +159,7 @@ export function FeaturesSection() {
           </div>
         </div>
 
-        {/* Hairline Numbered Capability Matrix */}
+        {/* Clean Bordered Capability Summary (Reads from Single Catalog) */}
         <div className="mt-16 border-t border-border pt-12">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -218,27 +180,25 @@ export function FeaturesSection() {
           </div>
 
           <div className="mt-8 grid border-l border-t border-border sm:grid-cols-2 lg:grid-cols-3">
-            {CAPABILITIES.map(({ index, title, description, Icon }) => (
-              <div
-                key={index}
-                className="flex flex-col justify-between border-b border-r border-border bg-surface p-6"
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs text-muted">
-                      {index}
-                    </span>
+            {CORE_CAPABILITIES.map(({ id, title, description, icon }) => {
+              const Icon = ICON_MAP[icon];
+              return (
+                <div
+                  key={id}
+                  className="flex flex-col justify-between border-b border-r border-border bg-surface p-6"
+                >
+                  <div>
                     <Icon className="h-4 w-4 text-accent" />
+                    <h4 className="mt-3.5 text-sm font-semibold text-foreground">
+                      {title}
+                    </h4>
+                    <p className="mt-2 text-xs leading-relaxed text-muted">
+                      {description}
+                    </p>
                   </div>
-                  <h4 className="mt-4 text-sm font-semibold text-foreground">
-                    {title}
-                  </h4>
-                  <p className="mt-2 text-xs leading-relaxed text-muted">
-                    {description}
-                  </p>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
