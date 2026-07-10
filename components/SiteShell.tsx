@@ -7,13 +7,13 @@ import { CloseIcon, MenuIcon } from "@/components/Icons";
 import { InstallCtaButton } from "@/components/InstallCtaButton";
 
 interface SiteShellProps {
-  activePath: "/" | "/feedback" | "/uninstall" | "/privacy";
+  activePath: "/" | "/features" | "/feedback" | "/uninstall" | "/privacy";
   children: ReactNode;
 }
 
 const NAV_LINKS = [
   { href: "/#demo", label: "Interactive Demo", match: null },
-  { href: "/#capabilities", label: "Capabilities", match: null },
+  { href: "/features", label: "Features", match: "/features" },
   { href: "/#security", label: "Architecture", match: null },
   { href: "/#faqs", label: "FAQs", match: null },
   { href: "/feedback", label: "Support", match: "/feedback" },
@@ -137,10 +137,10 @@ export function SiteShell({ activePath, children }: SiteShellProps) {
 
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-muted">
               <Link
-                href="/#capabilities"
+                href="/features"
                 className="transition-colors hover:text-foreground"
               >
-                Capabilities
+                All Features
               </Link>
               <Link
                 href="/#get-webvault"

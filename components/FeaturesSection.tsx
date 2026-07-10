@@ -1,8 +1,10 @@
 "use client";
 
 import { useState, type ComponentType, type SVGProps } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import {
+  ArrowRightIcon,
   CalendarIcon,
   ClockIcon,
   FingerprintIcon,
@@ -197,13 +199,22 @@ export function FeaturesSection() {
 
         {/* Hairline Numbered Capability Matrix */}
         <div className="mt-16 border-t border-border pt-12">
-          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-            <h3 className="text-lg font-bold tracking-tight text-foreground">
-              Core capabilities
-            </h3>
-            <p className="text-xs text-muted">
-              Every rule is stored and evaluated strictly inside your browser.
-            </p>
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <h3 className="text-lg font-bold tracking-tight text-foreground">
+                Core capabilities
+              </h3>
+              <p className="mt-1 text-xs text-muted">
+                Every rule is stored and evaluated strictly inside your browser.
+              </p>
+            </div>
+            <Link
+              href="/features"
+              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-border bg-surface px-4 text-xs font-semibold text-foreground transition-colors hover:border-foreground hover:bg-surface-muted"
+            >
+              <span>View all</span>
+              <ArrowRightIcon className="h-3.5 w-3.5" />
+            </Link>
           </div>
 
           <div className="mt-8 grid border-l border-t border-border sm:grid-cols-2 lg:grid-cols-3">
