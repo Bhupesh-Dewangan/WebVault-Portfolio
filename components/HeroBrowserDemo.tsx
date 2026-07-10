@@ -5,36 +5,122 @@ import { AnimatePresence, motion } from "motion/react";
 import type { DemoVaultStatus } from "@/components/HeroCanvas3D";
 import { CheckIcon, LockIcon, MaskIcon } from "@/components/Icons";
 
+type SitePresetId = "youtube" | "whatsapp" | "reddit";
+type DurationOption = 15 | 30 | 60;
+
 interface HeroBrowserDemoProps {
   status: DemoVaultStatus;
   onStatusChange: (next: DemoVaultStatus) => void;
 }
 
-const SAMPLE_FEED = [
+const SITE_PRESETS: Record<
+  SitePresetId,
   {
-    channel: "Systems Engineering",
-    title: "How Browser Navigation Interceptors Prevent Page Flash",
-    duration: "14:20",
+    id: SitePresetId;
+    label: string;
+    domain: string;
+    url: string;
+    tabTitle: string;
+    tabBadge: string;
+    tabColor: string;
+    camouflageTitle: string;
+    items: readonly { title: string; meta: string; tag: string }[];
+  }
+> = {
+  youtube: {
+    id: "youtube",
+    label: "YouTube",
+    domain: "youtube.com",
+    url: "https://www.youtube.com/feed/subscriptions",
+    tabTitle: "YouTube — Subscriptions",
+    tabBadge: "▶",
+    tabColor: "bg-red-600",
+    camouflageTitle: "Untitled document - Google Docs",
+    items: [
+      {
+        title: "Designing Distraction-Free Study Sessions",
+        meta: "Productivity Lab",
+        tag: "09:45",
+      },
+      {
+        title: "How Browser Navigation Interceptors Work",
+        meta: "Systems Engineering",
+        tag: "14:20",
+      },
+      {
+        title: "Local Web Crypto Hashing Explained",
+        meta: "Security Notes",
+        tag: "18:05",
+      },
+    ],
   },
-  {
-    channel: "Productivity Lab",
-    title: "Designing Distraction-Free Study Sessions With Timed Passes",
-    duration: "09:45",
+  whatsapp: {
+    id: "whatsapp",
+    label: "WhatsApp",
+    domain: "web.whatsapp.com",
+    url: "https://web.whatsapp.com",
+    tabTitle: "WhatsApp Web",
+    tabBadge: "W",
+    tabColor: "bg-emerald-600",
+    camouflageTitle: "Q4 Financial Forecast - Google Sheets",
+    items: [
+      {
+        title: "Product Design Sync",
+        meta: "You: Uploaded the updated wireframe builds",
+        tag: "11:42",
+      },
+      {
+        title: "Aarav Verma",
+        meta: "Sent you the credentials doc on Signal",
+        tag: "10:15",
+      },
+      {
+        title: "Family Group",
+        meta: "Mom: Let us know when you reach home",
+        tag: "09:04",
+      },
+    ],
   },
-  {
-    channel: "Web Security Notes",
-    title: "Local Web Crypto Hashing vs Cloud Auth Extensions",
-    duration: "18:05",
+  reddit: {
+    id: "reddit",
+    label: "Reddit",
+    domain: "reddit.com",
+    url: "https://www.reddit.com/r/webdev",
+    tabTitle: "r/webdev — Top Today",
+    tabBadge: "r/",
+    tabColor: "bg-orange-600",
+    camouflageTitle: "Pull Request #142 · Code Review",
+    items: [
+      {
+        title: "Showoff Saturday: Local-first Chrome extension architecture",
+        meta: "1.4k upvotes · 86 comments",
+        tag: "Discuss",
+      },
+      {
+        title: "Why WebAuthn platform authenticators simplify local security",
+        meta: "640 upvotes · 41 comments",
+        tag: "Guide",
+      },
+      {
+        title: "Migrating browser state cleanly without cloud sync",
+        meta: "412 upvotes · 29 comments",
+        tag: "Notes",
+      },
+    ],
   },
-] as const;
+};
 
 export function HeroBrowserDemo({
   status,
   onStatusChange,
 }: HeroBrowserDemoProps) {
+  const [siteId, setSiteId] = useState<SitePresetId>("youtube");
+  const [duration, setDuration] = useState<DurationOption>(15);
   const [camouflageOn, setCamouflageOn] = useState<boolean>(false);
   const [pin, setPin] = useState<string>("1234");
   const [error, setError] = useState<string | null>(null);
+
+  const site = SITE_PRESETS[siteId];
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -45,17 +131,11 @@ export function HeroBrowserDemo({
       return;
     }
     if (cleaned.length < 4) {
-      setError("Enter 1234 to unlock, or 0000 for Duress decoy.");
+      setError("Enter at least 4 characters to unlock.");
       return;
     }
     setError(null);
     onStatusChange("unlocked");
-  };
-
-  const handleTriggerDuress = () => {
-    setPin("0000");
-    setError(null);
-    onStatusChange("duress");
   };
 
   const handleReset = () => {
@@ -68,23 +148,44 @@ export function HeroBrowserDemo({
     status === "duress"
       ? "Software architecture - Wikipedia"
       : camouflageOn
-        ? "Untitled document - Google Docs"
-        : "YouTube — Watch Later";
+        ? site.camouflageTitle
+        : site.tabTitle;
 
   const activeUrl =
     status === "duress"
       ? "https://en.wikipedia.org/wiki/Software_architecture"
-      : "https://www.youtube.com/feed/subscriptions";
+      : site.url;
 
   return (
     <div id="demo" className="scroll-mt-24">
-      {/* Interactive Feature Controls Bar */}
+      {/* Interactive Site Presets & Tab Camouflage Switch */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <span className="font-mono text-[11px] font-medium text-muted">
-          Interactive Privacy Blur · PIN{" "}
-          <code className="text-foreground">1234</code> / Duress{" "}
-          <code className="text-foreground">0000</code>
-        </span>
+        <div
+          role="group"
+          aria-label="Choose a sample website"
+          className="inline-flex rounded-lg border border-border bg-surface p-0.5 text-[11px]"
+        >
+          {(Object.keys(SITE_PRESETS) as SitePresetId[]).map((key) => {
+            const selected = siteId === key;
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => {
+                  setSiteId(key);
+                  handleReset();
+                }}
+                className={`cursor-pointer rounded-md px-2.5 py-1 font-medium transition-colors ${
+                  selected
+                    ? "bg-foreground text-background"
+                    : "text-muted hover:text-foreground"
+                }`}
+              >
+                {SITE_PRESETS[key].label}
+              </button>
+            );
+          })}
+        </div>
 
         <button
           type="button"
@@ -111,24 +212,22 @@ export function HeroBrowserDemo({
             <span className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-600" />
           </div>
 
-          {/* Neighbor Tab */}
-          <div className="hidden max-w-[140px] items-center gap-1.5 rounded-t-md border-x border-t border-transparent px-3 py-1.5 text-[11px] text-muted sm:flex">
+          <div className="hidden max-w-36 items-center gap-1.5 rounded-t-md border-x border-t border-transparent px-3 py-1.5 text-[11px] text-muted sm:flex">
             <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500/60" />
-            <span className="truncate">Inbox (4) · Mail</span>
+            <span className="truncate">Notes · Workspace</span>
           </div>
 
-          {/* Active Protected Tab (morphs live on Tab Camouflage toggle!) */}
-          <div className="flex max-w-[240px] items-center gap-2 rounded-t-lg border-x border-t border-border bg-surface px-3 py-1.5 text-[11px] font-medium text-foreground">
+          <div className="flex max-w-60 items-center gap-2 rounded-t-lg border-x border-t border-border bg-surface px-3 py-1.5 text-[11px] font-medium text-foreground">
             <span
               className={`inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-xs text-[9px] font-bold text-white ${
                 status === "duress"
                   ? "bg-zinc-700"
                   : camouflageOn
                     ? "bg-blue-600"
-                    : "bg-red-600"
+                    : site.tabColor
               }`}
             >
-              {status === "duress" ? "W" : camouflageOn ? "D" : "▶"}
+              {status === "duress" ? "W" : camouflageOn ? "D" : site.tabBadge}
             </span>
             <span className="truncate">{activeTabTitle}</span>
           </div>
@@ -159,14 +258,14 @@ export function HeroBrowserDemo({
               {status === "locked"
                 ? "LOCKED"
                 : status === "unlocked"
-                  ? "PASS · 15m"
+                  ? `PASS · ${duration}m`
                   : "DECOY ACTIVE"}
             </span>
           </div>
         </div>
 
         {/* Viewport Content */}
-        <div className="relative min-h-[305px] bg-surface p-5">
+        <div className="relative min-h-80 bg-surface p-5">
           {status === "duress" ? (
             <motion.div
               initial={{ opacity: 0 }}
@@ -177,9 +276,9 @@ export function HeroBrowserDemo({
               <div className="flex items-center justify-between border-b border-border pb-3">
                 <div>
                   <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400">
-                    Duress PIN Entered (0000) · Decoy Redirect
+                    Duress Mode Triggered · Decoy Redirect
                   </span>
-                  <h3 className="mt-0.5 text-base font-serif font-semibold text-foreground">
+                  <h3 className="mt-0.5 font-serif text-base font-semibold text-foreground">
                     Software architecture
                   </h3>
                 </div>
@@ -188,7 +287,7 @@ export function HeroBrowserDemo({
                   onClick={handleReset}
                   className="cursor-pointer rounded-md border border-border bg-surface-muted px-2.5 py-1 text-[11px] font-medium text-foreground transition-colors hover:border-foreground"
                 >
-                  Reset Demo
+                  Back to Lock Demo
                 </button>
               </div>
               <p className="text-xs leading-relaxed text-muted">
@@ -199,13 +298,13 @@ export function HeroBrowserDemo({
               </p>
               <div className="rounded-lg border border-amber-500/25 bg-amber-500/5 p-3 text-[11px] text-muted">
                 <strong className="text-foreground">Coercion defense:</strong>{" "}
-                WebVault smoothly navigated away to a neutral site while keeping
-                your blocked domains completely hidden.
+                Entering your secondary emergency PIN smoothly switches the tab
+                to a safe decoy page while keeping blocked domains concealed.
               </div>
             </motion.div>
           ) : (
             <>
-              {/* Underlying Realistic Feed (blurred when locked) */}
+              {/* Underlying Page Content (blurred behind frosted overlay when locked) */}
               <div
                 className={`space-y-3 transition-all duration-300 ${
                   status === "locked"
@@ -219,7 +318,7 @@ export function HeroBrowserDemo({
                       <CheckIcon className="h-3.5 w-3.5" />
                     </span>
                     <span className="text-xs font-semibold text-foreground">
-                      Unlocked for 15 minutes
+                      Unlocked for {duration} minutes
                     </span>
                   </div>
                   <button
@@ -232,21 +331,21 @@ export function HeroBrowserDemo({
                 </div>
 
                 <div className="space-y-2.5">
-                  {SAMPLE_FEED.map((video) => (
+                  {site.items.map((item) => (
                     <div
-                      key={video.title}
+                      key={item.title}
                       className="flex items-center justify-between gap-3 rounded-lg border border-border bg-background/60 p-2.5"
                     >
-                      <div className="flex items-center gap-3 min-w-0">
+                      <div className="flex min-w-0 items-center gap-3">
                         <div className="flex h-10 w-16 shrink-0 items-center justify-center rounded bg-zinc-200 font-mono text-[10px] text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
-                          {video.duration}
+                          {item.tag}
                         </div>
                         <div className="min-w-0">
                           <p className="truncate text-xs font-semibold text-foreground">
-                            {video.title}
+                            {item.title}
                           </p>
-                          <p className="text-[11px] text-muted">
-                            {video.channel}
+                          <p className="truncate text-[11px] text-muted">
+                            {item.meta}
                           </p>
                         </div>
                       </div>
@@ -255,7 +354,7 @@ export function HeroBrowserDemo({
                 </div>
               </div>
 
-              {/* Frosted Privacy Blur Lock Overlay */}
+              {/* Frosted Privacy Blur Lock Card */}
               <AnimatePresence mode="wait">
                 {status === "locked" && (
                   <motion.div
@@ -272,14 +371,31 @@ export function HeroBrowserDemo({
                       </div>
 
                       <h2 className="mt-3 text-base font-bold tracking-tight text-foreground">
-                        youtube.com is locked
+                        {site.domain} is locked
                       </h2>
                       <p className="mt-1 text-xs text-muted">
-                        Enter Daily Website PIN (try{" "}
-                        <code className="font-mono text-foreground">1234</code>)
+                        Choose pass duration and unlock
                       </p>
 
-                      <form onSubmit={handleSubmit} className="mt-3.5 space-y-2.5">
+                      {/* Duration Selector matching Extension Lock UI */}
+                      <div className="mt-3 grid grid-cols-3 gap-1.5">
+                        {([15, 30, 60] as DurationOption[]).map((mins) => (
+                          <button
+                            key={mins}
+                            type="button"
+                            onClick={() => setDuration(mins)}
+                            className={`cursor-pointer rounded-md border py-1 font-mono text-[11px] font-medium transition-colors ${
+                              duration === mins
+                                ? "border-accent bg-accent/10 text-accent"
+                                : "border-border bg-surface-muted/40 text-muted hover:text-foreground"
+                            }`}
+                          >
+                            {mins === 60 ? "1h" : `${mins}m`}
+                          </button>
+                        ))}
+                      </div>
+
+                      <form onSubmit={handleSubmit} className="mt-3 space-y-2.5">
                         <input
                           type="password"
                           value={pin}
@@ -288,7 +404,7 @@ export function HeroBrowserDemo({
                             if (error) setError(null);
                           }}
                           maxLength={16}
-                          aria-label="Demo PIN input"
+                          aria-label="Sample PIN input"
                           className="h-9 w-full rounded-lg border border-border bg-surface-muted/50 px-3 text-center font-mono text-sm tracking-[0.28em] text-foreground outline-none transition-colors focus:border-accent focus:bg-surface"
                         />
                         {error && (
@@ -296,23 +412,25 @@ export function HeroBrowserDemo({
                             {error}
                           </p>
                         )}
-                        <div className="flex gap-2">
-                          <button
-                            type="submit"
-                            className="h-9 flex-1 cursor-pointer rounded-lg bg-accent text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
-                          >
-                            Unlock 15m
-                          </button>
-                          <button
-                            type="button"
-                            onClick={handleTriggerDuress}
-                            className="h-9 cursor-pointer rounded-lg border border-border bg-surface px-2.5 text-[11px] font-medium text-muted transition-colors hover:border-amber-500/50 hover:text-amber-700 dark:hover:text-amber-400"
-                            title="Test Coercion Decoy Redirect"
-                          >
-                            Duress (0000)
-                          </button>
-                        </div>
+                        <button
+                          type="submit"
+                          className="h-9 w-full cursor-pointer rounded-lg bg-accent text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
+                        >
+                          Unlock ({duration === 60 ? "1 hr" : `${duration}m`})
+                        </button>
                       </form>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setPin("0000");
+                          setError(null);
+                          onStatusChange("duress");
+                        }}
+                        className="mt-2.5 cursor-pointer text-[11px] font-medium text-muted underline decoration-border underline-offset-4 transition-colors hover:text-foreground"
+                      >
+                        Preview Duress Decoy Mode
+                      </button>
                     </div>
                   </motion.div>
                 )}
