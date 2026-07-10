@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CloseIcon, MenuIcon } from "@/components/Icons";
 import { InstallCtaButton } from "@/components/InstallCtaButton";
+import { MAINTAINER } from "@/lib/maintainer";
 
 interface SiteShellProps {
   activePath: "/" | "/features" | "/feedback" | "/uninstall" | "/privacy";
@@ -167,14 +168,43 @@ export function SiteShell({ activePath, children }: SiteShellProps) {
             </div>
           </div>
 
-          <div className="mt-8 flex flex-col gap-2 border-t border-border pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-            <span>© 2026 WebVault · Built by Bhupesh Dewangan</span>
-            <a
-              href="mailto:bhupeshdewangan2004@gmail.com"
-              className="underline decoration-border underline-offset-4 transition-colors hover:text-foreground"
-            >
-              bhupeshdewangan2004@gmail.com
-            </a>
+          <div className="mt-8 flex flex-col gap-3 border-t border-border pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+            <span>
+              © 2026 WebVault · Built by{" "}
+              <a
+                href={MAINTAINER.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-accent"
+              >
+                {MAINTAINER.name}
+              </a>
+            </span>
+
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <a
+                href={MAINTAINER.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-foreground"
+              >
+                GitHub
+              </a>
+              <a
+                href={MAINTAINER.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-foreground"
+              >
+                LinkedIn
+              </a>
+              <a
+                href={`mailto:${MAINTAINER.email}`}
+                className="underline decoration-border underline-offset-4 transition-colors hover:text-foreground"
+              >
+                {MAINTAINER.email}
+              </a>
+            </div>
           </div>
         </div>
       </footer>

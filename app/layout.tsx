@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { MAINTAINER } from "@/lib/maintainer";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -20,6 +21,8 @@ export const metadata: Metadata = {
   },
   description:
     "Protect websites locally with 3-tier PIN security, Windows Hello / Touch ID biometrics, timed access passes, and automated focus schedules—with zero tracking.",
+  authors: [{ name: MAINTAINER.name, url: MAINTAINER.website }],
+  creator: MAINTAINER.name,
   icons: {
     icon: [{ url: "/webvault-icon.png", type: "image/png" }],
     apple: [{ url: "/webvault-icon.png", type: "image/png" }],

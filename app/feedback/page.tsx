@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FeedbackForm } from "@/components/FeedbackForm";
 import { SiteShell } from "@/components/SiteShell";
+import { MAINTAINER, MAINTAINER_LINKS } from "@/lib/maintainer";
 
 export const metadata: Metadata = {
   title: "Feedback & Support",
@@ -54,14 +55,43 @@ export default function FeedbackPage() {
               </dl>
             </div>
 
-            <div className="space-y-4 border-t border-border pt-6 text-xs">
+            <div className="space-y-5 border-t border-border pt-6 text-xs">
+              <div>
+                <p className="font-medium text-foreground">Maintainer</p>
+                <p className="mt-1 leading-relaxed text-muted">
+                  Independently built and maintained by{" "}
+                  <a
+                    href={MAINTAINER.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-foreground underline decoration-border underline-offset-4 hover:text-accent"
+                  >
+                    {MAINTAINER.name}
+                  </a>
+                  . Reports submitted here go directly to the developer inbox.
+                </p>
+                <div className="mt-2.5 flex flex-wrap gap-x-3.5 gap-y-1.5">
+                  {MAINTAINER_LINKS.map((item) => (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-muted underline decoration-border underline-offset-4 transition-colors hover:text-foreground"
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+
               <div>
                 <p className="font-medium text-foreground">Direct Email</p>
                 <a
-                  href="mailto:bhupeshdewangan2004@gmail.com"
+                  href={`mailto:${MAINTAINER.email}`}
                   className="mt-1 inline-block font-mono text-muted underline decoration-border underline-offset-4 hover:text-foreground"
                 >
-                  bhupeshdewangan2004@gmail.com
+                  {MAINTAINER.email}
                 </a>
               </div>
               <div>

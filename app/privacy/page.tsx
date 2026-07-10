@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteShell } from "@/components/SiteShell";
+import { MAINTAINER } from "@/lib/maintainer";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -161,8 +162,26 @@ export default function PrivacyPage() {
               6. Contact
             </h2>
             <p>
-              Questions about this policy or WebVault&apos;s permissions can be
-              sent via the{" "}
+              WebVault is maintained by{" "}
+              <a
+                href={MAINTAINER.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-foreground underline decoration-border underline-offset-4 hover:text-accent"
+              >
+                {MAINTAINER.name}
+              </a>{" "}
+              (
+              <a
+                href={MAINTAINER.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-foreground underline decoration-border underline-offset-4 hover:text-accent"
+              >
+                GitHub
+              </a>
+              ). Questions about this policy or WebVault&apos;s permissions can
+              be sent via the{" "}
               <Link
                 href="/feedback"
                 className="text-foreground underline decoration-border underline-offset-4 hover:text-accent"
@@ -171,10 +190,10 @@ export default function PrivacyPage() {
               </Link>{" "}
               page or directly to{" "}
               <a
-                href="mailto:bhupeshdewangan2004@gmail.com"
+                href={`mailto:${MAINTAINER.email}`}
                 className="text-foreground underline decoration-border underline-offset-4 hover:text-accent"
               >
-                bhupeshdewangan2004@gmail.com
+                {MAINTAINER.email}
               </a>
               .
             </p>
