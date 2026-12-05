@@ -36,6 +36,11 @@ const FAQS: readonly FaqItem[] = [
     answer:
       "Yes. Adding an apex domain like youtube.com automatically covers subdomains such as m.youtube.com and music.youtube.com.",
   },
+  {
+    question: "Can I upload a custom site icon or hide logos on the lock screen?",
+    answer:
+      "Yes. Open any locked domain's policy drawer to upload your own PNG, JPG, WebP, or ICO badge, or toggle 'Hide Icon on Lock Screen' globally or per site so bystanders cannot identify blocked services by their logo.",
+  },
 ];
 
 export function FaqSection() {
@@ -46,26 +51,26 @@ export function FaqSection() {
       id="faqs"
       className="scroll-mt-20 bg-surface py-16 sm:py-20"
     >
-      <div className="mx-auto max-w-4xl px-5 sm:px-8">
-        <div className="flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-end">
-          <div>
-            <h2 className="text-2xl font-bold tracking-tight text-foreground">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+          <div className="lg:col-span-4">
+            <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
               Common questions
             </h2>
-            <p className="mt-1.5 text-sm text-muted">
-              Answers about Incognito access, PIN recovery, and browser storage.
+            <p className="mt-2.5 text-sm leading-relaxed text-muted">
+              Answers about Incognito access, PIN recovery, custom icons, and
+              local browser storage.
             </p>
+            <Link
+              href="/feedback"
+              className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline"
+            >
+              <span>Ask the developer</span>
+              <ArrowRightIcon className="h-3.5 w-3.5" />
+            </Link>
           </div>
-          <Link
-            href="/feedback"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline"
-          >
-            <span>Ask the developer</span>
-            <ArrowRightIcon className="h-3.5 w-3.5" />
-          </Link>
-        </div>
 
-        <div className="divide-y divide-border border-b border-border">
+          <div className="divide-y divide-border border-y border-border lg:col-span-8">
           {FAQS.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
@@ -103,6 +108,7 @@ export function FaqSection() {
               </div>
             );
           })}
+        </div>
         </div>
       </div>
     </section>

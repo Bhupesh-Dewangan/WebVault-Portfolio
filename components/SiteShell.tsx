@@ -65,7 +65,7 @@ export function SiteShell({ activePath, children }: SiteShellProps) {
 
           <div className="flex items-center gap-2.5">
             <InstallCtaButton
-              className="inline-flex h-9 items-center gap-2 rounded-lg bg-foreground px-3.5 text-xs font-semibold text-background transition-opacity hover:opacity-90"
+              className="inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-foreground px-3.5 text-xs font-semibold text-background transition-opacity hover:opacity-90"
               iconClassName="h-3.5 w-3.5 shrink-0"
             />
 
