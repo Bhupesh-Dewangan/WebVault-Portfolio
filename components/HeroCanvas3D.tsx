@@ -157,7 +157,7 @@ export function HeroCanvas3D({ status }: HeroCanvas3DProps) {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="pointer-events-none absolute -inset-6 -z-10"
+      className="pointer-events-none absolute -inset-6 z-0"
     />
   );
 }

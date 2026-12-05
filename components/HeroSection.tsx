@@ -41,10 +41,10 @@ export function HeroSection() {
             />
 
             <Link
-              href="/feedback"
+              href="/features"
               className="inline-flex h-11 items-center rounded-lg border border-border bg-surface px-5 text-sm font-medium text-foreground transition-colors hover:bg-surface-muted"
             >
-              Contact &amp; Support
+              Explore all features
             </Link>
           </div>
 
@@ -60,12 +60,14 @@ export function HeroSection() {
         </motion.div>
 
         {/* Right Interactive Sandbox + State-Reactive Three.js Lattice */}
-        <div className="relative lg:col-span-6">
+        <div className="relative isolate lg:col-span-6">
           <HeroCanvas3D status={demoStatus} />
-          <HeroBrowserDemo
-            status={demoStatus}
-            onStatusChange={setDemoStatus}
-          />
+          <div className="relative z-10">
+            <HeroBrowserDemo
+              status={demoStatus}
+              onStatusChange={setDemoStatus}
+            />
+          </div>
         </div>
       </div>
     </section>
