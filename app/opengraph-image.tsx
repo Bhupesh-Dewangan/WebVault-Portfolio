@@ -118,7 +118,7 @@ export default function OpenGraphImage() {
             color: "#94a3b8",
           }}
         >
-          <span>Salted SHA-256 · Offline Icons · Recovery Key</span>
+          <span>Salted SHA-256 · Flexible Icons · Recovery Key</span>
           <span style={{ color: "#f8fafc", fontWeight: 600 }}>
             webvault-official.vercel.app
           </span>

@@ -155,10 +155,10 @@ export const DETAILED_FEATURE_GROUPS: readonly FeatureGroup[] = [
     icon: "fingerprint",
     items: [
       {
-        name: "Local-First Site Icons",
+        name: "Custom Icons & Lock-Screen Icon Hiding",
         detail:
-          "External icon lookups are OFF by default. Bundled vector brand marks and letter monograms prevent leaking unlisted domains.",
-        note: "Privacy default",
+          "Extracts site icons automatically by default, with local-only mode, per-site custom icon uploads, and lock-screen logo hiding when privacy matters.",
+        note: "Privacy control",
       },
       {
         name: "On-Device Biometric Verification",
@@ -205,9 +205,9 @@ export const DETAILED_FEATURE_GROUPS: readonly FeatureGroup[] = [
           "Checks whether private-window permission is active so Incognito tabs cannot silently bypass your locks.",
       },
       {
-        name: "Cookie Purge & Tamper Auto-Logout",
+        name: "Opt-In Cookie Purge & Reason Logs",
         detail:
-          "Clears stored cookies on your locked websites if unauthorized tampering is detected—or via one-click manual wipe.",
+          "Optionally clear stored cookies on locked sites when tampering is detected (off by default) or trigger a manual wipe—every wipe logs its exact cause in Activity.",
       },
       {
         name: "Live Passes & 72-Hour Activity Log",

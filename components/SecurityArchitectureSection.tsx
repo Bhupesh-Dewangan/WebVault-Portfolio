@@ -4,7 +4,7 @@ import { ArrowRightIcon } from "@/components/Icons";
 const TECHNICAL_SPECS = [
   { label: "Data Storage", value: "Local browser profile only" },
   { label: "Credential Protection", value: "Salted local hashing (no plaintext)" },
-  { label: "Icon Privacy", value: "Bundled SVG & letter marks by default" },
+  { label: "Icon Controls", value: "Auto favicons, custom upload & lock-screen hide" },
   { label: "Brute-Force Defense", value: "Escalating cooldown (15s–5m)" },
   { label: "PIN Recovery", value: "Offline 16-character backup key" },
   { label: "Backups", value: "Local JSON export & restore" },
@@ -28,9 +28,9 @@ export function SecurityArchitectureSection() {
               strictly inside your browser on your own device.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-muted">
-              Even unlisted website icons are rendered locally using built-in
-              brand marks and letter monograms—so external icon servers never
-              receive the list of domains you lock unless you opt in.
+              You control site icon behavior too: switch favicon extraction
+              off for local-only brand marks, upload custom domain icons, or
+              hide logos from lock screens altogether.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-4">
@@ -42,10 +42,10 @@ export function SecurityArchitectureSection() {
                 <ArrowRightIcon className="h-3.5 w-3.5" />
               </Link>
               <Link
-                href="/uninstall"
+                href="/features"
                 className="text-xs font-medium text-muted underline decoration-border underline-offset-4 transition-colors hover:text-foreground"
               >
-                View offboarding survey
+                Review full feature specs
               </Link>
             </div>
           </div>
