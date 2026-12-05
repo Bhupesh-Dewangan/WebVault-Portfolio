@@ -265,7 +265,7 @@ export function HeroBrowserDemo({
         </div>
 
         {/* Viewport Content */}
-        <div className="relative min-h-80 bg-surface p-5">
+        <div className="relative min-h-96 bg-surface p-5 sm:min-h-[22rem]">
           {status === "duress" ? (
             <motion.div
               initial={{ opacity: 0 }}
@@ -420,17 +420,20 @@ export function HeroBrowserDemo({
                         </button>
                       </form>
 
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setPin("0000");
-                          setError(null);
-                          onStatusChange("duress");
-                        }}
-                        className="mt-2.5 cursor-pointer text-[11px] font-medium text-muted underline decoration-border underline-offset-4 transition-colors hover:text-foreground"
-                      >
-                        Preview Duress Decoy Mode
-                      </button>
+                      <p className="mt-2.5 font-mono text-[10px] text-muted">
+                        Demo: any 4+ chars · try{" "}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setPin("0000");
+                            setError(null);
+                            onStatusChange("duress");
+                          }}
+                          className="cursor-pointer font-semibold text-foreground underline decoration-border underline-offset-2 transition-colors hover:text-accent"
+                        >
+                          0000 for Duress
+                        </button>
+                      </p>
                     </div>
                   </motion.div>
                 )}
