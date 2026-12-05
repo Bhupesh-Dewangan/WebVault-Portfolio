@@ -59,7 +59,7 @@ const SCENARIOS: readonly ScenarioItem[] = [
       "Press Alt+Shift+L anywhere to immediately revoke passes and blur the screen or jump to a clean destination. Enable Tab Camouflage to disguise locked tab titles and favicons as workplace docs.",
     controls: [
       "Global Alt+Shift+L Panic Lock shortcut",
-      "Per-site Tab Camouflage & custom icons",
+      "Per-site Tab Camouflage & hide lock-screen icons",
       "Emergency Duress PIN for decoy redirection",
     ],
   },
@@ -179,13 +179,13 @@ export function FeaturesSection() {
             </Link>
           </div>
 
-          <div className="mt-8 grid border-l border-t border-border sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
             {CORE_CAPABILITIES.map(({ id, title, description, icon }) => {
               const Icon = ICON_MAP[icon];
               return (
                 <div
                   key={id}
-                  className="flex flex-col justify-between border-b border-r border-border bg-surface p-6"
+                  className="flex flex-col justify-between bg-surface p-6"
                 >
                   <div>
                     <Icon className="h-4 w-4 text-accent" />

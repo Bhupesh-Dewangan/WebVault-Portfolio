@@ -131,7 +131,7 @@ export function HowItWorksSection() {
                     href="/feedback"
                     className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-accent px-4 text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
                   >
-                    <span>Notify Me / Support</span>
+                    <span>Contact &amp; early access</span>
                     <ArrowRightIcon className="h-3.5 w-3.5" />
                   </Link>
                 </div>
@@ -144,12 +144,12 @@ export function HowItWorksSection() {
               {STEPS.map((item) => (
                 <div
                   key={item.step}
-                  className="grid gap-2 p-6 sm:grid-cols-12 sm:items-baseline sm:gap-6"
+                  className="flex items-start gap-4 p-6"
                 >
-                  <span className="font-mono text-xs font-semibold text-accent sm:col-span-1">
-                    {item.step}.
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent/10 font-mono text-xs font-semibold text-accent">
+                    {item.step}
                   </span>
-                  <div className="sm:col-span-11">
+                  <div className="min-w-0">
                     <h3 className="text-sm font-semibold text-foreground">
                       {item.title}
                     </h3>
